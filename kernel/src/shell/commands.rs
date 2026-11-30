@@ -331,7 +331,7 @@ impl Blocked {
     pub fn reason(self) -> &'static str {
         match self {
             Blocked::Invalid => "it is not a valid command line",
-            Blocked::Unknown => "it is not a Psydian command",
+            Blocked::Unknown => "it is not a PsyDian command",
             Blocked::BadArguments => "it has the wrong number of arguments",
             Blocked::Recursive => "a suggestion cannot run other suggestions",
             Blocked::Destructive => "it is destructive; type it yourself if you really mean it",
@@ -398,7 +398,7 @@ fn clear(_shell: &mut Shell, _command: &ParsedCommand) -> CommandResult {
 
 fn info(_shell: &mut Shell, _command: &ParsedCommand) -> CommandResult {
     println!("System information");
-    println!("  Name:          Psydian OS");
+    println!("  Name:          PsyDian OS");
     println!("  Version:       {}", env!("CARGO_PKG_VERSION"));
     println!("  Architecture:  x86_64");
     println!("  CPU vendor:    {}", cpu_vendor().as_str());

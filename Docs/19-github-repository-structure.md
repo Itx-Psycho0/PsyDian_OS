@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-The Psydian repository should keep source code, documentation, tests, build configuration, scripts, and project artifacts organized so that both team members can understand and reproduce the project.
+The PsyDian repository should keep source code, documentation, tests, build configuration, scripts, and project artifacts organized so that both team members can understand and reproduce the project.
 
-The repository structure follows the major architectural boundaries of Psydian:
+The repository structure follows the major architectural boundaries of PsyDian:
 
 ```text
 Kernel
@@ -787,7 +787,7 @@ AI Service
  ↓
 Response
  ↓
-Psydian
+PsyDian
 ```
 
 ---
@@ -942,7 +942,7 @@ without real credentials.
 The repository `README.md` should contain:
 
 ```text
-# Psydian
+# PsyDian
 
 ## Overview
 ## Features
@@ -1267,7 +1267,7 @@ A repository change is considered complete when:
 
 # 46. Recommended Current Structure
 
-Because Psydian is currently being built incrementally, the actual repository can start smaller:
+Because PsyDian is currently being built incrementally, the actual repository can start smaller:
 
 ```text
 PsyDian_OS/
@@ -1344,7 +1344,7 @@ The repository should not become more complex than the project requires.
 
 ### Reproducibility
 
-A new contributor should be able to understand how to build and run Psydian.
+A new contributor should be able to understand how to build and run PsyDian.
 
 ### Security
 

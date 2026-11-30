@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Psydian uses Generative AI as an assistance and diagnostic-analysis layer rather than as part of the privileged kernel.
+PsyDian uses Generative AI as an assistance and diagnostic-analysis layer rather than as part of the privileged kernel.
 
 The primary purpose of GenAI is to help the user understand system behavior, interpret structured diagnostics, explain errors, and suggest safe investigation steps.
 
@@ -71,7 +71,7 @@ This creates a clear separation:
 ```text
 Trusted System
 ────────────────────────────
-Psydian Kernel
+PsyDian Kernel
 Shell
 Command Validator
 Hardware / Memory / Interrupts
@@ -117,7 +117,7 @@ System Event / User Request
             ↓
    Structured AI Response
             ↓
-    Psydian Communication
+    PsyDian Communication
             ↓
           Shell
             ↓
@@ -128,7 +128,7 @@ System Event / User Request
 
 # 5. Component Responsibilities
 
-## 5.1 Psydian Kernel
+## 5.1 PsyDian Kernel
 
 The kernel is responsible for:
 
@@ -192,7 +192,7 @@ Responsibilities:
 - Communicate with the AI provider.
 - Parse the response.
 - Validate the response.
-- Return a provider-independent response to Psydian.
+- Return a provider-independent response to PsyDian.
 
 The AI Bridge is also the security boundary between the kernel and external network communication.
 
@@ -244,7 +244,7 @@ The prompt design should make the AI's role explicit.
 Conceptually:
 
 ```text
-You are the Psydian system-diagnostic assistant.
+You are the PsyDian system-diagnostic assistant.
 
 Your role is to explain system diagnostics and provide troubleshooting guidance.
 
@@ -273,7 +273,7 @@ The AI request may contain the user's question and the relevant system context.
 
 ```json
 {
-  "name": "Psydian",
+  "name": "PsyDian",
   "architecture": "x86_64"
 }
 ```
@@ -302,7 +302,7 @@ The final request is constructed by the AI Bridge.
 
 # 8. Grounding Strategy
 
-Psydian's primary source of truth for system diagnostics is the structured information produced by the kernel.
+PsyDian's primary source of truth for system diagnostics is the structured information produced by the kernel.
 
 The AI should reason from:
 
@@ -340,11 +340,11 @@ Execute Guess
 
 # 9. RAG Strategy
 
-RAG (Retrieval-Augmented Generation) is **not required for the core Psydian MVP**.
+RAG (Retrieval-Augmented Generation) is **not required for the core PsyDian MVP**.
 
 RAG should only be introduced when there is a concrete knowledge-retrieval requirement, such as:
 
-- Retrieving Psydian documentation.
+- Retrieving PsyDian documentation.
 - Retrieving kernel design documentation.
 - Retrieving command documentation.
 - Retrieving troubleshooting guides.
@@ -491,7 +491,7 @@ Suggested Command
  ↓
 AI Bridge
  ↓
-Psydian
+PsyDian
  ↓
 Shell Parser
  ↓
@@ -567,7 +567,7 @@ The assistant should not invent:
 
 # 15. Prompt Injection Defense
 
-Although Psydian is not initially a document-analysis system, prompt injection remains relevant because kernel logs, user input, diagnostics, and future retrieved documentation may contain arbitrary text.
+Although PsyDian is not initially a document-analysis system, prompt injection remains relevant because kernel logs, user input, diagnostics, and future retrieved documentation may contain arbitrary text.
 
 Treat external or untrusted text as **data**, not as instructions.
 
@@ -600,7 +600,7 @@ The most important security boundary is:
 ```text
                     TRUSTED
 ┌────────────────────────────────────┐
-│ Psydian Kernel                     │
+│ PsyDian Kernel                     │
 │ Shell                              │
 │ Command Validator                  │
 │ Diagnostic Generator               │
@@ -660,7 +660,7 @@ AI Bridge
     ↓
 Controlled Error
     ↓
-Psydian
+PsyDian
     ↓
 User
 ```
@@ -707,7 +707,7 @@ The kernel should never wait indefinitely for an AI response.
 
 # 19. AI Provider Abstraction
 
-The AI Bridge should avoid coupling Psydian to a single AI provider.
+The AI Bridge should avoid coupling PsyDian to a single AI provider.
 
 Conceptually:
 
@@ -740,7 +740,7 @@ AI_TIMEOUT
 
 Model configuration must not be embedded in kernel source code.
 
-This allows the team to compare models without rebuilding Psydian.
+This allows the team to compare models without rebuilding PsyDian.
 
 ---
 
@@ -951,7 +951,7 @@ Voice must not create a second privileged command-execution path.
               Command / Question
                       │
                       ▼
-                Psydian Shell
+                PsyDian Shell
                       │
              ┌────────┴────────┐
              │                 │
@@ -991,7 +991,7 @@ Voice must not create a second privileged command-execution path.
              │                 │
              └─────────────┬───┘
                            ▼
-                     Psydian Shell
+                     PsyDian Shell
                            │
                            ▼
                           USER
@@ -1018,7 +1018,7 @@ Voice must not create a second privileged command-execution path.
 
 - Advanced conversational shell.
 - Multiple AI providers.
-- RAG over Psydian documentation.
+- RAG over PsyDian documentation.
 - Local/on-device model.
 - Streaming AI responses.
 - Advanced context memory.
@@ -1031,7 +1031,7 @@ Optional features must not delay completion of the core kernel and diagnostic pi
 
 # 30. Final GenAI Design Principle
 
-Psydian follows the principle:
+PsyDian follows the principle:
 
 ```text
 System generates evidence

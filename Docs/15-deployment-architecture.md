@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-The deployment architecture for Psydian defines how the kernel, QEMU environment, host-side AI Bridge, and external AI service are developed, executed, tested, and demonstrated.
+The deployment architecture for PsyDian defines how the kernel, QEMU environment, host-side AI Bridge, and external AI service are developed, executed, tested, and demonstrated.
 
-Psydian is not a conventional web application. The MVP primarily runs as a bootable x86_64 operating-system image inside QEMU, while the AI Bridge runs separately as a normal host-side application.
+PsyDian is not a conventional web application. The MVP primarily runs as a bootable x86_64 operating-system image inside QEMU, while the AI Bridge runs separately as a normal host-side application.
 
 The deployment architecture therefore separates:
 
@@ -24,7 +24,7 @@ The deployment architecture therefore separates:
 │  Linux Host                                          │
 │                                                     │
 │  ┌───────────────────────┐                          │
-│  │ Psydian Build System  │                          │
+│  │ PsyDian Build System  │                          │
 │  │ Rust + Cargo          │                          │
 │  └───────────┬───────────┘                          │
 │              ↓                                      │
@@ -34,7 +34,7 @@ The deployment architecture therefore separates:
 │  │ QEMU                  │                          │
 │  │                       │                          │
 │  │ ┌─────────────────┐  │                          │
-│  │ │ Psydian Kernel  │  │                          │
+│  │ │ PsyDian Kernel  │  │                          │
 │  │ │ + Shell         │  │                          │
 │  │ │ + Diagnostics   │  │                          │
 │  │ └────────┬────────┘  │                          │
@@ -166,7 +166,7 @@ main
     ↓
 Release Build
     ↓
-Psydian BIOS Image
+PsyDian BIOS Image
     ↓
 QEMU
     ↓
@@ -175,7 +175,7 @@ Demo
 
 ## 6.1 Tester Installation (Implemented)
 
-Anyone who wants to try or evaluate Psydian installs it with one command:
+Anyone who wants to try or evaluate PsyDian installs it with one command:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
@@ -227,7 +227,7 @@ For the MVP, the primary artifact is:
 psydian-bios.img
 ```
 
-This image is used to start Psydian under QEMU.
+This image is used to start PsyDian under QEMU.
 
 ---
 
@@ -248,13 +248,13 @@ Virtual x86_64 Machine
         ↓
 Bootloader
         ↓
-Psydian Kernel
+PsyDian Kernel
 ```
 
 Serial output can be redirected to the host terminal for diagnostics:
 
 ```text
-Psydian Kernel
+PsyDian Kernel
       ↓
 Virtual UART
       ↓
@@ -275,7 +275,7 @@ Conceptually:
 Host Linux
     │
     ├── QEMU
-    │    └── Psydian
+    │    └── PsyDian
     │
     └── AI Bridge
          └── External AI API
@@ -310,12 +310,12 @@ They must also not be committed to Git.
 
 # 11. External AI Service Deployment
 
-The external AI service is treated as a dependency rather than as part of Psydian itself.
+The external AI service is treated as a dependency rather than as part of PsyDian itself.
 
 The architecture is:
 
 ```text
-Psydian
+PsyDian
    ↓
 AI Bridge
    ↓
@@ -466,7 +466,7 @@ Because the MVP is primarily a development/demo system, rollback is based mainly
 
 # 17. Database Migration
 
-A traditional database migration process is not required for the Psydian MVP because the core system does not depend on a conventional persistent database.
+A traditional database migration process is not required for the PsyDian MVP because the core system does not depend on a conventional persistent database.
 
 If future versions introduce persistent diagnostic history or user data, explicit schema versioning and migration scripts should be introduced at that time.
 
@@ -505,7 +505,7 @@ Retry
 ```text
 Bridge Failure
     ↓
-Core Psydian Continues
+Core PsyDian Continues
     ↓
 AI Assistance Unavailable
 ```
@@ -517,7 +517,7 @@ AI Provider Failure
     ↓
 Bridge Reports Controlled Error
     ↓
-Psydian Remains Operational
+PsyDian Remains Operational
 ```
 
 ---
@@ -538,7 +538,7 @@ Deployment validation should monitor:
 Example stable boot evidence:
 
 ```text
-[INFO][BOOT] Psydian kernel booted.
+[INFO][BOOT] PsyDian kernel booted.
 [INFO][SERIAL] UART initialized.
 [INFO][MEMORY] Memory initialized.
 [INFO][SHELL] Shell initialized.
@@ -591,7 +591,7 @@ The intended demonstration environment is:
 │   ┌─────────────────────────────┐   │
 │   │           QEMU              │   │
 │   │                             │   │
-│   │       Psydian Kernel        │   │
+│   │       PsyDian Kernel        │   │
 │   │            ↓                │   │
 │   │          Shell              │   │
 │   │            ↓                │   │
@@ -649,11 +649,11 @@ The future architecture may support:
 ```text
 BIOS
     ↓
-Psydian
+PsyDian
 
 UEFI
     ↓
-Psydian
+PsyDian
 ```
 
 The two boot paths should eventually converge at the same kernel interface.
@@ -708,7 +708,7 @@ The implemented pipeline is `.github/workflows/ci.yml`. It runs on every push to
 
 | ID | Requirement | Priority |
 |---|---|---|
-| DEP-001 | Psydian shall be buildable from a clean repository using the documented toolchain. | Must |
+| DEP-001 | PsyDian shall be buildable from a clean repository using the documented toolchain. | Must |
 | DEP-002 | The build shall generate a bootable x86_64 BIOS image. | Must |
 | DEP-003 | The image shall run in QEMU. | Must |
 | DEP-004 | Kernel serial output shall be accessible from the host environment. | Must |
@@ -768,11 +768,11 @@ Kernel Compilation
     ↓
 Bootloader Image Generation
     ↓
-Psydian BIOS Image
+PsyDian BIOS Image
     ↓
 QEMU
     ↓
-Psydian Kernel
+PsyDian Kernel
     ↓
 Shell / Diagnostics
     ↓

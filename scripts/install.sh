@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Psydian one-command installer.
+# PsyDian one-command installer.
 #
 #   curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
 #
@@ -8,7 +8,7 @@
 #      package manager (apt, dnf, pacman, zypper or Homebrew)
 #   2. installs Rust with rustup (the exact nightly toolchain comes from
 #      rust-toolchain.toml in the repository)
-#   3. downloads Psydian (or updates an existing copy)
+#   3. downloads PsyDian (or updates an existing copy)
 #   4. builds the kernel and its bootable disk image
 #   5. installs the `psydian` command into ~/.local/bin
 #   6. runs the smoke test to prove everything works
@@ -45,7 +45,7 @@ warn() { printf '    %s!%s   %s\n' "$YELLOW" "$RESET" "$1"; }
 die()  { printf '\n%serror:%s %s\n' "$RED" "$RESET" "$1" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-printf '%sPsydian installer%s - AI-assisted operating system prototype (runs in QEMU)\n' "$BOLD" "$RESET"
+printf '%sPsyDian installer%s - AI-assisted operating system prototype (runs in QEMU)\n' "$BOLD" "$RESET"
 
 # --- 1. system packages ------------------------------------------------------
 step "Checking system packages"
@@ -150,7 +150,7 @@ fi
 ok "rustup $(rustup --version 2>/dev/null | awk '{print $2}')"
 
 # --- 3. source code ----------------------------------------------------------
-step "Getting the Psydian source code"
+step "Getting the PsyDian source code"
 if [ -d "$PSYDIAN_DIR/.git" ]; then
   git -C "$PSYDIAN_DIR" fetch -q origin "$PSYDIAN_BRANCH"
   if git -C "$PSYDIAN_DIR" merge -q --ff-only FETCH_HEAD 2>/dev/null; then
@@ -159,7 +159,7 @@ if [ -d "$PSYDIAN_DIR/.git" ]; then
     warn "$PSYDIAN_DIR has local changes; kept them and skipped the update"
   fi
 elif [ -e "$PSYDIAN_DIR" ]; then
-  die "$PSYDIAN_DIR exists but is not a Psydian checkout. Move it away or set PSYDIAN_DIR."
+  die "$PSYDIAN_DIR exists but is not a PsyDian checkout. Move it away or set PSYDIAN_DIR."
 else
   git clone -q --depth 1 --branch "$PSYDIAN_BRANCH" "$PSYDIAN_REPO" "$PSYDIAN_DIR"
   ok "downloaded to $PSYDIAN_DIR"
@@ -187,12 +187,12 @@ case ":$PATH:" in
 esac
 if [ "$on_path" = 0 ]; then
   # shellcheck disable=SC2016  # $HOME/$PATH must stay literal in the profile
-  line='export PATH="$HOME/.local/bin:$PATH"  # added by the Psydian installer'
+  line='export PATH="$HOME/.local/bin:$PATH"  # added by the PsyDian installer'
   added=0
   # .profile for login shells, .bashrc/.zshrc for interactive terminals.
   for rc in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do
     if [ -f "$rc" ] || [ "$rc" = "$HOME/.profile" ]; then
-      if ! grep -qs 'added by the Psydian installer' "$rc"; then
+      if ! grep -qs 'added by the PsyDian installer' "$rc"; then
         printf '\n%s\n' "$line" >> "$rc"
         added=1
       fi
@@ -213,9 +213,9 @@ fi
 
 cat <<EOF
 
-${GREEN}${BOLD}Psydian is installed.${RESET}
+${GREEN}${BOLD}PsyDian is installed.${RESET}
 
-  psydian            boot Psydian (QEMU window if you have a display, else in this terminal)
+  psydian            boot PsyDian (QEMU window if you have a display, else in this terminal)
   psydian demo       boot with a mock AI Bridge: try 'ai hello', then 'run 1'
   psydian ai-setup   choose a free AI service (Gemini, OmniRoute, ...) once
   psydian ai         boot with the real AI Bridge
@@ -224,7 +224,7 @@ ${GREEN}${BOLD}Psydian is installed.${RESET}
   psydian update     download the latest version and rebuild
   psydian help       all options
 
-Inside Psydian type 'help' for the shell commands and 'shutdown' to quit.
+Inside PsyDian type 'help' for the shell commands and 'shutdown' to quit.
 EOF
 if [ "$on_path" = 0 ]; then
   echo "Open a new terminal first, or run it as: $BIN_DIR/psydian"

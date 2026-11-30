@@ -2,7 +2,7 @@
 
 ## 1. Security Objective
 
-Psydian shall protect the boundary between the trusted operating-system kernel and untrusted external AI services.
+PsyDian shall protect the boundary between the trusted operating-system kernel and untrusted external AI services.
 
 The security design focuses on:
 
@@ -30,7 +30,7 @@ The primary trust boundary is:
 ```text
                     TRUSTED
 ┌──────────────────────────────────────────┐
-│                Psydian Kernel             │
+│                PsyDian Kernel             │
 │                                          │
 │  Shell                                     
 │  Command Parser                         
@@ -140,7 +140,7 @@ API credentials shall not be stored in:
 
 ## 4.2 Internal Kernel-to-Bridge Authentication
 
-For the MVP, Psydian and the AI Bridge may run in the same controlled development environment.
+For the MVP, PsyDian and the AI Bridge may run in the same controlled development environment.
 
 The protocol should still define:
 
@@ -472,7 +472,7 @@ AI Bridge
        ↓
 Controlled Error
        ↓
-Psydian
+PsyDian
        ↓
 User
 ```
@@ -667,7 +667,7 @@ Security testing shall cover:
 | SEC-010 | AI service timeout | Controlled timeout; kernel remains operational | High |
 | SEC-011 | API key accidentally logged | Test must fail / secret removed | High |
 | SEC-012 | Repeated requests | Rate/resource controls prevent uncontrolled generation | Medium |
-| SEC-013 | AI Bridge unavailable | Core Psydian operation remains available | High |
+| SEC-013 | AI Bridge unavailable | Core PsyDian operation remains available | High |
 | SEC-014 | Unexpected external response | Response rejected safely | High |
 
 ---
@@ -729,7 +729,7 @@ Do not treat external AI output as trusted merely because it came from an AI pro
 
 # 23. Security vs Usability Trade-Offs
 
-Psydian should balance safety with practical interaction.
+PsyDian should balance safety with practical interaction.
 
 For example:
 
@@ -785,12 +785,12 @@ The final security model is:
                   USER
                     │
                     ▼
-              Psydian Shell
+              PsyDian Shell
                     │
               Validation Layer
                     │
                     ▼
-            Psydian Kernel
+            PsyDian Kernel
              TRUSTED CORE
                     │
              Controlled I/O

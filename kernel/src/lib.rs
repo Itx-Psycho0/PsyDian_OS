@@ -48,7 +48,7 @@ pub static BOOTLOADER_CONFIG: BootloaderConfig = {
 /// once every handler they can reach is installed.
 pub fn init(boot_info: &'static mut BootInfo) {
     serial::init();
-    info!(Subsystem::Boot, "BOOT-001", "Psydian kernel booted.");
+    info!(Subsystem::Boot, "BOOT-001", "PsyDian kernel booted.");
     info!(Subsystem::Serial, "SER-001", "Serial port COM1 initialized.");
 
     // The old VGA text buffer at 0xb8000 is not mapped by bootloader 0.11;

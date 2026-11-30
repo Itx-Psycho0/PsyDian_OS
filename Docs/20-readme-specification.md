@@ -2,17 +2,17 @@
 
 ## 1. Purpose
 
-The root `README.md` is the primary entry point for the Psydian repository.
+The root `README.md` is the primary entry point for the PsyDian repository.
 
 It should allow a new contributor, mentor, evaluator, or reviewer to understand:
 
-- What Psydian is.
+- What PsyDian is.
 - Why the project exists.
 - What has been implemented.
 - How the system is architected.
 - How to prepare the development environment.
 - How to build the kernel.
-- How to run Psydian in QEMU.
+- How to run PsyDian in QEMU.
 - How to run the host-side AI Bridge.
 - How to test the system.
 - What is currently in scope.
@@ -74,7 +74,7 @@ README.md
 The README should begin with:
 
 ```markdown
-# Psydian
+# PsyDian
 
 AI-Assisted Operating System
 ```
@@ -90,18 +90,18 @@ with an external AI-assisted diagnostic layer.
 
 # 5. Project Overview
 
-The overview should explain Psydian in a few paragraphs.
+The overview should explain PsyDian in a few paragraphs.
 
 Suggested content:
 
 ```markdown
 ## Overview
 
-Psydian is an experimental x86_64 operating-system project written primarily in Rust.
+PsyDian is an experimental x86_64 operating-system project written primarily in Rust.
 
 The project focuses on building a bootable bare-metal kernel with a command-line shell, memory and interrupt foundations, structured diagnostics, and an AI-assisted troubleshooting layer.
 
-Psydian uses an external host-side AI Bridge to connect kernel diagnostics with an AI service. The AI Bridge keeps networking and external API communication outside the privileged kernel.
+PsyDian uses an external host-side AI Bridge to connect kernel diagnostics with an AI service. The AI Bridge keeps networking and external API communication outside the privileged kernel.
 
 The project is designed as an 8-week academic MVP and prioritizes a small, demonstrable, technically understandable operating-system core rather than attempting to implement every conventional operating-system subsystem.
 ```
@@ -119,7 +119,7 @@ Suggested framing:
 
 Low-level operating-system failures are often difficult to understand from raw kernel logs and diagnostic information.
 
-Psydian explores whether an AI-assisted diagnostic layer can make selected system failures easier to understand without giving the AI direct control over the privileged operating-system kernel.
+PsyDian explores whether an AI-assisted diagnostic layer can make selected system failures easier to understand without giving the AI direct control over the privileged operating-system kernel.
 
 The project therefore combines systems programming, Rust, bare-metal development, QEMU, structured diagnostics, and Generative AI.
 ```
@@ -188,7 +188,7 @@ Example:
 ### Optional / Future
 
 - Voice interaction.
-- RAG over Psydian documentation.
+- RAG over PsyDian documentation.
 - Multiple AI providers.
 - Local AI models.
 - UEFI support.
@@ -206,9 +206,9 @@ The README should provide a compact architecture overview.
 ```text
 User
   ↓
-Psydian Shell
+PsyDian Shell
   ↓
-Psydian Kernel
+PsyDian Kernel
   ├── Memory
   ├── Interrupts / Exceptions
   ├── Input
@@ -236,16 +236,16 @@ The README should explicitly explain an important design decision:
 ```markdown
 ## How the AI Works
 
-Psydian does not place HTTP, TLS, or an external AI client directly inside the kernel for the MVP.
+PsyDian does not place HTTP, TLS, or an external AI client directly inside the kernel for the MVP.
 
 Instead:
 
-1. Psydian generates a structured request or diagnostic.
+1. PsyDian generates a structured request or diagnostic.
 2. The data crosses a controlled local communication boundary.
 3. A host-side AI Bridge receives the message.
 4. The AI Bridge communicates with the external AI service over HTTPS.
 5. The AI response is parsed and validated.
-6. The validated result is returned to Psydian.
+6. The validated result is returned to PsyDian.
 7. The shell displays the explanation or suggestion.
 
 This keeps external networking outside the privileged kernel.
@@ -264,7 +264,7 @@ A network connection from the bare-metal kernel would require substantially more
 
 For the 8-week MVP, this would add significant complexity without improving the core demonstration.
 
-The AI Bridge therefore performs external network communication on the host while Psydian communicates with the bridge through a controlled local channel.
+The AI Bridge therefore performs external network communication on the host while PsyDian communicates with the bridge through a controlled local channel.
 ```
 
 ---
@@ -367,7 +367,7 @@ where those are separate operations.
 
 ---
 
-# 16. Run Psydian in QEMU
+# 16. Run PsyDian in QEMU
 
 The README should show the supported way to locate the bootable image.
 
@@ -404,7 +404,7 @@ INFO : Jumping to kernel entry point at ...
 followed by the project's own kernel output, for example:
 
 ```text
-[INFO][BOOT] Psydian kernel booted.
+[INFO][BOOT] PsyDian kernel booted.
 [INFO][SERIAL] UART initialized.
 ```
 
@@ -421,7 +421,7 @@ Conceptual setup:
 ```text
 Terminal 1
 └── QEMU
-    └── Psydian
+    └── PsyDian
 
 Terminal 2
 └── AI Bridge
@@ -525,7 +525,7 @@ Suggested content:
 ```markdown
 ## Security
 
-Psydian treats external AI output as untrusted data.
+PsyDian treats external AI output as untrusted data.
 
 AI-generated command suggestions must pass through the same shell parsing, validation, and authorization flow as normal commands.
 
@@ -640,7 +640,7 @@ The full roadmap should remain in the dedicated roadmap document.
 
 # 27. Scope and Limitations
 
-The README should explicitly state what Psydian does not attempt to implement in the MVP.
+The README should explicitly state what PsyDian does not attempt to implement in the MVP.
 
 ```markdown
 ## MVP Limitations
@@ -657,7 +657,7 @@ The MVP does not aim to provide:
 - Production lending/decision infrastructure.
 ```
 
-The exact list should match the actual Psydian PRD.
+The exact list should match the actual PsyDian PRD.
 
 ---
 
@@ -669,7 +669,7 @@ Possible future work:
 
 ```text
 Voice interaction
-RAG over Psydian documentation
+RAG over PsyDian documentation
 Multiple AI providers
 Local AI models
 UEFI support
@@ -782,7 +782,7 @@ Do not claim a license before the repository actually contains the corresponding
 
 Before considering the README complete, verify:
 
-- [ ] Project name is correct: Psydian.
+- [ ] Project name is correct: PsyDian.
 - [ ] Description matches the actual implementation.
 - [ ] MVP scope is clear.
 - [ ] Architecture is understandable.
@@ -807,7 +807,7 @@ Before considering the README complete, verify:
 The actual root README should remain concise.
 
 ```text
-# Psydian
+# PsyDian
 
 One-paragraph project overview.
 
@@ -883,7 +883,7 @@ License information.
 The root README should answer five questions quickly:
 
 ```text
-What is Psydian?
+What is PsyDian?
         ↓
 Why does it exist?
         ↓

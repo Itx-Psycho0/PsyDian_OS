@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-The Requirements Traceability Matrix (RTM) connects Psydian's requirements with its design, implementation, testing, and final validation.
+The Requirements Traceability Matrix (RTM) connects PsyDian's requirements with its design, implementation, testing, and final validation.
 
 The purpose of the RTM is to ensure that:
 
@@ -32,7 +32,7 @@ The RTM also helps identify:
 
 # 2. Traceability Levels
 
-Psydian uses the following traceability chain:
+PsyDian uses the following traceability chain:
 
 ```text
 Business Requirement
@@ -80,11 +80,11 @@ The exact identifiers may evolve as the documentation is consolidated.
 
 | Requirement ID | Requirement | Design / Component | Implementation Area | Test / Validation | Status |
 |---|---|---|---|---|---|
-| BR-001 | Psydian shall boot as an x86_64 kernel in QEMU. | Boot Architecture | `kernel/boot`, kernel entry | TEST-001 | Planned / In Progress |
+| BR-001 | PsyDian shall boot as an x86_64 kernel in QEMU. | Boot Architecture | `kernel/boot`, kernel entry | TEST-001 | Planned / In Progress |
 | BR-002 | Users shall interact through a command-line shell. | Shell Architecture | `kernel/shell`, `kernel/input` | TEST-005, TEST-006 | Planned / In Progress |
-| BR-003 | Psydian shall provide kernel logging. | Observability Design | `kernel/logger`, `kernel/serial` | TEST-002, TEST-003 | Planned / In Progress |
-| BR-004 | Psydian shall generate structured diagnostics. | Diagnostic Architecture | `kernel/diagnostics` | TEST-008, TEST-009, TEST-012 | Planned |
-| BR-005 | Psydian shall provide a controlled communication channel. | Communication Protocol | `kernel/serial`, protocol layer | TEST-013, TEST-014 | Planned |
+| BR-003 | PsyDian shall provide kernel logging. | Observability Design | `kernel/logger`, `kernel/serial` | TEST-002, TEST-003 | Planned / In Progress |
+| BR-004 | PsyDian shall generate structured diagnostics. | Diagnostic Architecture | `kernel/diagnostics` | TEST-008, TEST-009, TEST-012 | Planned |
+| BR-005 | PsyDian shall provide a controlled communication channel. | Communication Protocol | `kernel/serial`, protocol layer | TEST-013, TEST-014 | Planned |
 | BR-006 | Host-side AI Bridge shall process diagnostics. | GenAI Architecture | `ai-bridge/protocol`, `ai-bridge/diagnostics` | TEST-013, TEST-015 | Planned |
 | BR-007 | AI Bridge shall communicate with external AI service. | API Specification | `ai-bridge/provider` | TEST-015, integration test | Planned |
 | BR-008 | AI-assisted explanations shall be returned to the user. | GenAI Architecture | `ai-bridge/context`, `ai-bridge/prompt`, shell output | TEST-016 | Planned |
@@ -120,7 +120,7 @@ The exact identifiers may evolve as the documentation is consolidated.
 | TR-015 | Support command history | Shell | Shell test | History behavior |
 | TR-016 | Support auto-completion | Shell | Shell test | Completion behavior |
 | TR-017 | Expose controlled host communication | Protocol / Serial | TEST-013, TEST-014 | Protocol logs |
-| TR-018 | AI Bridge parses Psydian messages | AI Bridge Protocol | TEST-013 | Bridge test output |
+| TR-018 | AI Bridge parses PsyDian messages | AI Bridge Protocol | TEST-013 | Bridge test output |
 | TR-019 | Construct AI requests | Context / Prompt | TEST-015 | Request fixture |
 | TR-020 | Use HTTPS/REST for AI provider | Provider module | Integration test | Provider response |
 | TR-021 | Validate AI responses | Validation module | TEST-016, TEST-017 | Validation result |
@@ -576,7 +576,7 @@ Before final project submission:
 
 # 22. Definition of Traceability Complete
 
-Psydian traceability is complete when the team can answer:
+PsyDian traceability is complete when the team can answer:
 
 ```text
 Why are we building this?
@@ -604,4 +604,4 @@ How do we prove it?
 Evidence
 ```
 
-The RTM provides the connection between these layers and acts as the final verification map for the Psydian MVP.
+The RTM provides the connection between these layers and acts as the final verification map for the PsyDian MVP.

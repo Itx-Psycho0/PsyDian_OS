@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-Observability in Psydian is the ability to understand the internal state and behavior of the operating-system prototype through logs, diagnostics, metrics, and traceable events.
+Observability in PsyDian is the ability to understand the internal state and behavior of the operating-system prototype through logs, diagnostics, metrics, and traceable events.
 
-Because Psydian contains a bare-metal kernel, a host-side AI Bridge, and an external AI service, observability must cover all three layers while keeping their boundaries clear.
+Because PsyDian contains a bare-metal kernel, a host-side AI Bridge, and an external AI service, observability must cover all three layers while keeping their boundaries clear.
 
 The primary goals are:
 
@@ -24,7 +24,7 @@ The primary goals are:
 # 2. Observability Architecture
 
 ```text
-                    Psydian Kernel
+                    PsyDian Kernel
                          │
           ┌──────────────┼──────────────┐
           │              │              │
@@ -48,7 +48,7 @@ The primary goals are:
                          ↓
                  AI Bridge Logs
                          ↓
-                  Psydian Response
+                  PsyDian Response
 ```
 
 The architecture deliberately keeps observability separate from command authority.
@@ -57,7 +57,7 @@ The architecture deliberately keeps observability separate from command authorit
 
 # 3. Observability Layers
 
-Psydian observability is divided into:
+PsyDian observability is divided into:
 
 ```text
 Layer 1 → Kernel Observability
@@ -76,7 +76,7 @@ The kernel shall provide low-level logging through the available serial output m
 Examples:
 
 ```text
-[INFO] Psydian kernel booted.
+[INFO] PsyDian kernel booted.
 [INFO] Serial initialized.
 [INFO] Memory initialized.
 [INFO] Interrupt subsystem initialized.
@@ -115,7 +115,7 @@ Kernel logs are primarily intended for:
 
 # 5. Log Levels
 
-Psydian shall use consistent log levels.
+PsyDian shall use consistent log levels.
 
 ## INFO
 
@@ -172,7 +172,7 @@ Conceptual structure:
 Example:
 
 ```text
-[INFO][BOOT][BOOT-001] Psydian kernel booted.
+[INFO][BOOT][BOOT-001] PsyDian kernel booted.
 ```
 
 Another example:
@@ -275,7 +275,7 @@ Conceptual structure:
 
 # 9. Request IDs and Correlation IDs
 
-Psydian should use identifiers to correlate related events.
+PsyDian should use identifiers to correlate related events.
 
 Example:
 
@@ -486,7 +486,7 @@ Response Validation
   ↓
 Communication
   ↓
-Psydian
+PsyDian
 ```
 
 ---
@@ -527,7 +527,7 @@ Conceptual trace:
 ```text
 User Request
    ↓
-Psydian Shell
+PsyDian Shell
    ↓
 Kernel Diagnostic
    ↓
@@ -541,7 +541,7 @@ AI Response
    ↓
 Response Validation
    ↓
-Psydian Shell
+PsyDian Shell
    ↓
 User
 ```
@@ -671,7 +671,7 @@ This distinction is essential for debugging the complete system.
 
 # 21. Alerting
 
-Psydian is an academic prototype rather than a production cloud service, so a full enterprise alerting system is not required.
+PsyDian is an academic prototype rather than a production cloud service, so a full enterprise alerting system is not required.
 
 However, important failure conditions should be clearly surfaced.
 
@@ -695,7 +695,7 @@ In the MVP, these can be represented through terminal/serial logs rather than a 
 During development, the primary observability interface will be:
 
 ```text
-Psydian
+PsyDian
   ↓
 Serial Output
   ↓
@@ -707,7 +707,7 @@ Host Terminal
 Example:
 
 ```text
-[INFO][BOOT] Psydian kernel booted.
+[INFO][BOOT] PsyDian kernel booted.
 [INFO][SERIAL] UART initialized.
 [INFO][MEMORY] Memory subsystem initialized.
 [INFO][INT] Interrupt subsystem initialized.
@@ -919,7 +919,7 @@ This is future scope.
 - Log aggregation service.
 - OpenTelemetry integration.
 
-Optional observability infrastructure must not delay core Psydian development.
+Optional observability infrastructure must not delay core PsyDian development.
 
 ---
 
@@ -944,7 +944,7 @@ Response Validation
       ↓
 Diagnostic Result
       ↓
-Psydian Shell
+PsyDian Shell
       ↓
 User
 ```

@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-The CI/CD strategy for Psydian is intended to automate validation of the codebase and provide a consistent process for building, testing, and preparing the project for demonstration.
+The CI/CD strategy for PsyDian is intended to automate validation of the codebase and provide a consistent process for building, testing, and preparing the project for demonstration.
 
-Because Psydian contains both a bare-metal Rust kernel and host-side components such as the AI Bridge, the CI/CD pipeline must validate both environments independently and together.
+Because PsyDian contains both a bare-metal Rust kernel and host-side components such as the AI Bridge, the CI/CD pipeline must validate both environments independently and together.
 
 The primary goals are:
 
@@ -14,7 +14,7 @@ The primary goals are:
 - Run automated tests.
 - Perform formatting and lint checks.
 - Detect dependency and security issues.
-- Build the bootable Psydian image.
+- Build the bootable PsyDian image.
 - Run appropriate integration/smoke checks.
 - Prevent broken code from being merged into the stable branch.
 - Maintain reproducible build configuration.
@@ -83,7 +83,7 @@ Continuous Integration
 
 # 4. Development Environments
 
-Psydian should distinguish between development and stable code.
+PsyDian should distinguish between development and stable code.
 
 ```text
 Development
@@ -283,7 +283,7 @@ Kernel-specific targets may require target-aware invocation depending on the fin
 
 Warnings originating from external dependencies should be distinguished from project-code failures.
 
-The project should avoid weakening lint settings simply to hide actual errors in Psydian code.
+The project should avoid weakening lint settings simply to hide actual errors in PsyDian code.
 
 ---
 
@@ -334,7 +334,7 @@ A build failure should block the pull request.
 
 # 13. Boot Image Validation
 
-The CI pipeline should build the bootable Psydian image.
+The CI pipeline should build the bootable PsyDian image.
 
 Conceptually:
 
@@ -377,7 +377,7 @@ Expected Kernel Output
 For the current implementation, an example expected output is:
 
 ```text
-[INFO] Psydian kernel booted.
+[INFO] PsyDian kernel booted.
 ```
 
 A failure to reach this output should fail the smoke test.
@@ -627,7 +627,7 @@ AI Provider
  ↓
 Validated Response
  ↓
-Psydian
+PsyDian
 ```
 
 ---
@@ -836,7 +836,7 @@ Responsible for:
 Conceptually:
 
 ```yaml
-name: Psydian CI
+name: PsyDian CI
 
 on:
   push:

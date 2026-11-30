@@ -5,7 +5,7 @@
 //!
 //! ```text
 //! [LEVEL][SUBSYSTEM][EVENT-ID] message
-//! [INFO][BOOT][BOOT-001] Psydian kernel booted.
+//! [INFO][BOOT][BOOT-001] PsyDian kernel booted.
 //! ```
 //!
 //! A record is written to the console (serial + screen) and kept in a bounded
@@ -226,7 +226,7 @@ pub unsafe fn force_unlock() {
 
 /// Logs a normal system event.
 ///
-/// `info!(Subsystem::Boot, "BOOT-001", "Psydian kernel booted.")`
+/// `info!(Subsystem::Boot, "BOOT-001", "PsyDian kernel booted.")`
 #[macro_export]
 macro_rules! info {
     ($subsystem:expr, $code:expr, $($arg:tt)*) => {

@@ -3,16 +3,16 @@
 
 ## 1. Proposed Architecture
 
-Psydian will use a modular bare-metal operating-system architecture with a clear separation between the privileged kernel environment and the host-side AI assistance layer.
+PsyDian will use a modular bare-metal operating-system architecture with a clear separation between the privileged kernel environment and the host-side AI assistance layer.
 
 ### 1.1 High-Level Technical Architecture
 
 ```text
 User
   ↓
-Psydian Shell
+PsyDian Shell
   ↓
-Psydian Kernel
+PsyDian Kernel
   ├── Boot Initialization
   ├── Interrupt / Exception Handling
   ├── Memory Management
@@ -35,7 +35,7 @@ Psydian Kernel
           ↓
    Serial / Diagnostic Channel
           ↓
-      Psydian Shell
+      PsyDian Shell
           ↓
           User
 ```
@@ -77,7 +77,7 @@ QEMU is the primary development and validation environment for the MVP.
 
 #### Host-side AI Bridge Environment
 
-The AI Bridge runs as a normal host-side application outside the Psydian kernel.
+The AI Bridge runs as a normal host-side application outside the PsyDian kernel.
 
 Responsibilities include:
 
@@ -86,7 +86,7 @@ Responsibilities include:
 - Preparing AI requests.
 - Communicating with an external AI service.
 - Validating AI responses.
-- Returning structured results to Psydian.
+- Returning structured results to PsyDian.
 - Handling API failures and timeouts.
 
 ### 1.3 Communication Boundary
@@ -94,7 +94,7 @@ Responsibilities include:
 The communication architecture is intentionally separated:
 
 ```text
-Psydian Kernel
+PsyDian Kernel
       ↓
 Serial / Diagnostic Channel
       ↓
@@ -208,7 +208,7 @@ The kernel uses a freestanding Rust environment rather than the normal standard 
 #![no_std]
 ```
 
-This is required because the Psydian kernel does not execute on top of Linux or another operating system and therefore cannot assume the operating-system services normally provided by `std`.
+This is required because the PsyDian kernel does not execute on top of Linux or another operating system and therefore cannot assume the operating-system services normally provided by `std`.
 
 ## 3.3 x86_64
 
@@ -540,7 +540,7 @@ AI Request
 
 The AI Bridge shall:
 
-- Receive messages from Psydian.
+- Receive messages from PsyDian.
 - Parse protocol messages.
 - Validate incoming data.
 - Identify request type.
@@ -548,7 +548,7 @@ The AI Bridge shall:
 - Call the external AI service.
 - Validate the returned response.
 - Serialize the response.
-- Return the response to Psydian.
+- Return the response to PsyDian.
 
 ## 7.2 Processing Pipeline
 
@@ -695,7 +695,7 @@ AI output shall never bypass the shell command-validation layer.
 ```text
 TRUSTED
 ────────────────────────────
-Psydian Kernel
+PsyDian Kernel
        │
        │ controlled channel
        ▼

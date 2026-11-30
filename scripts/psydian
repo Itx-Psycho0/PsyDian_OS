@@ -28,7 +28,7 @@ usage() {
   cat <<'EOF'
 usage: psydian [command]
 
-  (none) / run   boot Psydian: QEMU window plus this terminal as the serial
+  (none) / run   boot PsyDian: QEMU window plus this terminal as the serial
                  console; without a display, only the terminal
   headless       boot with the serial console only (no window)
   ai [--window]  boot with the real AI Bridge (free Gemini, OmniRoute,
@@ -44,7 +44,7 @@ usage: psydian [command]
   where          print where the source code is
   help           this text
 
-Inside Psydian type 'help' for the shell commands and 'shutdown' to quit.
+Inside PsyDian type 'help' for the shell commands and 'shutdown' to quit.
 EOF
 }
 
@@ -69,7 +69,7 @@ bridge() {
 }
 
 ai_setup() {
-  echo "Which AI service should answer Psydian's 'ai' questions?"
+  echo "Which AI service should answer PsyDian's 'ai' questions?"
   echo "  1) Gemini      free API key from https://aistudio.google.com/apikey (recommended)"
   echo "  2) OmniRoute   your own OmniRoute gateway (default http://localhost:20128/v1)"
   echo "  3) OpenRouter  free ':free' models, key from https://openrouter.ai/keys"
@@ -123,7 +123,7 @@ case "${1:-run}" in
     git pull --ff-only
     cargo build --quiet
     if [ -f ai-bridge/Cargo.toml ]; then cargo build --quiet --manifest-path ai-bridge/Cargo.toml; fi
-    echo "Psydian is up to date ($(git log -1 --format='%h %s'))." ;;
+    echo "PsyDian is up to date ($(git log -1 --format='%h %s'))." ;;
   where)    echo "$REPO" ;;
   help|-h|--help) usage ;;
   *) echo "psydian: unknown command '$1'" >&2; usage >&2; exit 2 ;;

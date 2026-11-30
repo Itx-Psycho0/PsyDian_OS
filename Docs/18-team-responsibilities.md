@@ -2,7 +2,7 @@
 
 ## 1. Responsibility Overview
 
-Psydian is a two-student project. Responsibilities are divided according to the major technical areas of the system while keeping the architecture collaborative.
+PsyDian is a two-student project. Responsibilities are divided according to the major technical areas of the system while keeping the architecture collaborative.
 
 The project uses the following responsibility model:
 
@@ -64,7 +64,7 @@ Responsibilities:
 Responsibilities:
 
 - Configure the Rust bootloader workflow.
-- Generate bootable Psydian images.
+- Generate bootable PsyDian images.
 - Maintain the x86_64 bare-metal build configuration.
 - Validate boot behavior in QEMU.
 - Troubleshoot boot and build failures.
@@ -206,12 +206,12 @@ Responsibilities:
 - Validate incoming messages.
 - Construct AI requests.
 - Process AI responses.
-- Return validated results to Psydian.
+- Return validated results to PsyDian.
 
 Core flow:
 
 ```text
-Psydian
+PsyDian
     ↓
 Diagnostic / AI Request
     ↓
@@ -221,7 +221,7 @@ AI Service
     ↓
 Validated Response
     ↓
-Psydian
+PsyDian
 ```
 
 ## 4.4 AI Service Integration
@@ -305,7 +305,7 @@ Responsibilities:
 
 - Extract command suggestions from AI responses.
 - Mark suggestions as untrusted.
-- Return suggestions to Psydian.
+- Return suggestions to PsyDian.
 - Ensure suggested commands pass through normal shell validation.
 - Identify commands that require explicit user confirmation.
 
@@ -314,7 +314,7 @@ Flow:
 ```text
 AI Suggestion
     ↓
-Psydian
+PsyDian
     ↓
 Shell Parser
     ↓
@@ -481,7 +481,7 @@ Both students should be capable of demonstrating the system without relying excl
 The project should maintain clear ownership while avoiding strict silos.
 
 ```text
-                    Psydian
+                    PsyDian
                        │
         ┌──────────────┴──────────────┐
         │                             │

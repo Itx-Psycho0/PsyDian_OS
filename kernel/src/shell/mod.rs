@@ -71,7 +71,7 @@ impl Shell {
     pub fn run(&mut self) -> ! {
         println!();
         println!(
-            "Psydian OS v{} - AI-assisted operating system prototype",
+            "PsyDian OS v{} - AI-assisted operating system prototype",
             env!("CARGO_PKG_VERSION")
         );
         println!("Type 'help' to list the available commands.");
@@ -527,7 +527,7 @@ fn dangerous_suggestions_are_blocked_or_confirmed() {
         assert_eq!(crate::logger::history_get(len - 2).unwrap().code, "AI-012");
         assert_eq!(last_log_code(), "CMD-004");
 
-        // Not a Psydian command at all.
+        // Not a PsyDian command at all.
         assert_eq!(shell.execute("run 3"), Outcome::Failed);
     });
 }

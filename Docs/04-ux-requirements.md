@@ -2,10 +2,10 @@
  
 ## Information Architecture
  
-Psydian will primarily use a command-line interface as its main user interaction layer. The user-facing architecture is organized around system interaction, diagnostics, and AI-assisted assistance.
+PsyDian will primarily use a command-line interface as its main user interaction layer. The user-facing architecture is organized around system interaction, diagnostics, and AI-assisted assistance.
  
 ```text
-Psydian
+PsyDian
 ├── Boot Interface
 │   └── Boot / Initialization Status
 │
@@ -46,7 +46,7 @@ The Voice Interface is optional and will use the existing shell and AI interacti
 ### Normal System Interaction
  
 ```text
-Boot Psydian
+Boot PsyDian
 → Kernel Initialization
 → Shell Ready
 → User Enters Command
@@ -67,7 +67,7 @@ Shell Ready
 → AI Bridge Receives Request
 → AI Service Processes Request
 → AI Response Validation
-→ Response Returned to Psydian
+→ Response Returned to PsyDian
 → Shell Displays Explanation / Suggestion
 → User Reviews Result
 ```

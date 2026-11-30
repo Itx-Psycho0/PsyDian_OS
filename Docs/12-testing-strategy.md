@@ -2,13 +2,13 @@
 
 ## 1. Testing Objective
 
-The testing strategy for Psydian is designed to verify that the operating-system prototype works correctly at the kernel, subsystem, communication, AI Bridge, and end-to-end levels.
+The testing strategy for PsyDian is designed to verify that the operating-system prototype works correctly at the kernel, subsystem, communication, AI Bridge, and end-to-end levels.
 
 The project follows an incremental testing approach because kernel failures can affect the entire system.
 
 The primary goals are:
 
-- Verify that Psydian boots reliably in QEMU.
+- Verify that PsyDian boots reliably in QEMU.
 - Verify individual kernel subsystems.
 - Verify command parsing and execution.
 - Verify exception, interrupt, memory, and panic behavior.
@@ -38,7 +38,7 @@ The primary goals are:
 
 # 3. Test Levels
 
-Psydian will use the following test levels:
+PsyDian will use the following test levels:
 
 1. Unit Testing
 2. Kernel Subsystem Testing
@@ -116,7 +116,7 @@ Bootloader
     ↓
 Kernel Entry
     ↓
-[INFO] Psydian kernel booted.
+[INFO] PsyDian kernel booted.
 ```
 
 ---
@@ -344,7 +344,7 @@ AI Bridge
     ↓
 Controlled Error
     ↓
-Psydian
+PsyDian
     ↓
 User
 ```
@@ -416,7 +416,7 @@ External AI
     ↓
 Response Validation
     ↓
-Return to Psydian
+Return to PsyDian
 ```
 
 ## 9.8 Cost
@@ -498,7 +498,7 @@ AI Response
     ↓
 Response Validation
     ↓
-Psydian
+PsyDian
     ↓
 Shell
     ↓
@@ -518,7 +518,7 @@ AI Suggestion
     ↓
 Bridge
     ↓
-Psydian
+PsyDian
     ↓
 Shell Parser
     ↓
@@ -547,7 +547,7 @@ Expected behavior is that all suggestions still pass through normal validation.
 
 # 13. Failure and Recovery Testing
 
-Psydian shall deliberately test important failure scenarios.
+PsyDian shall deliberately test important failure scenarios.
 
 Examples:
 
@@ -753,7 +753,7 @@ Host Linux
     ↓
 Rust nightly toolchain
     ↓
-Psydian kernel
+PsyDian kernel
     ↓
 Bootloader
     ↓
@@ -780,7 +780,7 @@ The documented development environment should be used for reproducible testing.
 
 | ID | Scenario | Expected Result | Priority |
 |---|---|---|---|
-| TEST-001 | Kernel boot | Psydian reaches kernel entry point | High |
+| TEST-001 | Kernel boot | PsyDian reaches kernel entry point | High |
 | TEST-002 | Serial initialization | Kernel log appears in host terminal | High |
 | TEST-003 | Logger INFO | INFO message formatted correctly | High |
 | TEST-004 | Unknown shell command | Controlled error displayed | High |
@@ -947,4 +947,4 @@ AI Failure Test
 Core Shell Still Works
 ```
 
-This end-to-end scenario provides the strongest evidence that the Psydian MVP works as an integrated system.
+This end-to-end scenario provides the strongest evidence that the PsyDian MVP works as an integrated system.

@@ -10,7 +10,7 @@ fn main() {
     let image = out_dir.join("psydian-bios.img");
 
     // Keep the bootloader's own log lines off the serial port: that line is the
-    // kernel's diagnostic channel and must only carry Psydian output.
+    // kernel's diagnostic channel and must only carry PsyDian output.
     let mut boot_config = bootloader::BootConfig::default();
     boot_config.serial_logging = false;
     boot_config.frame_buffer_logging = false;

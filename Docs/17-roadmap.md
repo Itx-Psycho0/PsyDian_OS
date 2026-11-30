@@ -2,7 +2,7 @@
 
 ## 1. Roadmap Overview
 
-Psydian will be developed through an incremental 8-week implementation plan.
+PsyDian will be developed through an incremental 8-week implementation plan.
 
 The roadmap prioritizes:
 
@@ -55,11 +55,11 @@ The AI layer will be developed only after the communication and diagnostic found
 | Week | Phase | Main Deliverables | Checkpoint |
 |---|---|---|---|
 | Week 1 | Requirements & Environment | Final documentation baseline, repository setup, Rust/QEMU toolchain, project structure | Repository builds and development environment verified |
-| Week 2 | Boot & Kernel Foundation | Bootable x86_64 kernel, bootloader integration, serial output, basic logger foundation | Psydian boots successfully in QEMU |
+| Week 2 | Boot & Kernel Foundation | Bootable x86_64 kernel, bootloader integration, serial output, basic logger foundation | PsyDian boots successfully in QEMU |
 | Week 3 | Memory & CPU Foundations | Memory information, paging foundation, exceptions, interrupts | Controlled exceptions/interrupts produce diagnostics |
-| Week 4 | Input & Shell | Keyboard input, input buffer, command parser, command execution, basic shell | User can interact with Psydian through shell |
+| Week 4 | Input & Shell | Keyboard input, input buffer, command parser, command execution, basic shell | User can interact with PsyDian through shell |
 | Week 5 | Diagnostics & Reliability | Panic handling, structured diagnostics, log levels, diagnostic protocol | Controlled failure produces useful diagnostic data |
-| Week 6 | AI Bridge | Host-side AI Bridge, kernel/host communication, request/response protocol | Psydian can send a controlled diagnostic/request to the bridge |
+| Week 6 | AI Bridge | Host-side AI Bridge, kernel/host communication, request/response protocol | PsyDian can send a controlled diagnostic/request to the bridge |
 | Week 7 | GenAI Integration & Safety | External AI API, prompt/context builder, response validation, AI-assisted diagnostics, command-suggestion safety | End-to-end AI diagnostic workflow works |
 | Week 8 | Integration, Testing & Demo | Security tests, integration tests, QEMU validation, documentation, optimization, final demo | Complete MVP demonstrated and final artifacts prepared |
 
@@ -116,7 +116,7 @@ The project repository must:
 
 ## Objectives
 
-Create the first real bootable Psydian kernel environment.
+Create the first real bootable PsyDian kernel environment.
 
 ## Deliverables
 
@@ -136,11 +136,11 @@ QEMU
   ↓
 Bootloader
   ↓
-Psydian Kernel
+PsyDian Kernel
   ↓
 UART
   ↓
-[INFO] Psydian kernel booted.
+[INFO] PsyDian kernel booted.
 ```
 
 ## Checkpoint
@@ -250,7 +250,7 @@ Output
 The user should be able to:
 
 ```text
-Boot Psydian
+Boot PsyDian
    ↓
 See Shell
    ↓
@@ -317,7 +317,7 @@ A controlled kernel failure should produce a structured diagnostic record that c
 
 ## Objectives
 
-Create the host-side bridge between Psydian and the external AI service.
+Create the host-side bridge between PsyDian and the external AI service.
 
 ## Deliverables
 
@@ -335,7 +335,7 @@ Create the host-side bridge between Psydian and the external AI service.
 ## Architecture
 
 ```text
-Psydian Kernel
+PsyDian Kernel
       ↓
 Serial / Diagnostic Protocol
       ↓
@@ -349,7 +349,7 @@ AI Client Interface
 A controlled diagnostic or AI request should successfully travel from:
 
 ```text
-Psydian
+PsyDian
     ↓
 AI Bridge
 ```
@@ -386,7 +386,7 @@ Connect the AI Bridge to an external AI provider and implement the AI-assisted d
 ```text
 User / System Diagnostic
           ↓
-      Psydian
+      PsyDian
           ↓
    Diagnostic Record
           ↓
@@ -404,7 +404,7 @@ User / System Diagnostic
           ↓
      AI Bridge
           ↓
-       Psydian
+       PsyDian
           ↓
         Shell
           ↓
@@ -472,7 +472,7 @@ External AI
   ↓
 Response Validation
   ↓
-Psydian
+PsyDian
   ↓
 User
 ```
@@ -481,7 +481,7 @@ User
 
 The final demonstration should show at least:
 
-1. Psydian booting in QEMU.
+1. PsyDian booting in QEMU.
 2. Kernel logs.
 3. Interactive shell.
 4. Normal command execution.
@@ -511,7 +511,7 @@ QEMU
  ↓
 Bootloader
  ↓
-Psydian Kernel
+PsyDian Kernel
 ```
 
 ---
@@ -569,7 +569,7 @@ End of Week 6
 Success:
 
 ```text
-Psydian
+PsyDian
  ↓
 Diagnostic Protocol
  ↓
@@ -578,7 +578,7 @@ AI Bridge
 
 ---
 
-## Milestone M5 — AI-Assisted Psydian
+## Milestone M5 — AI-Assisted PsyDian
 
 Target:
 
@@ -589,7 +589,7 @@ End of Week 7
 Success:
 
 ```text
-Psydian
+PsyDian
  ↓
 AI Bridge
  ↓
@@ -597,7 +597,7 @@ External AI
  ↓
 Validated AI Response
  ↓
-Psydian
+PsyDian
 ```
 
 ---
@@ -627,7 +627,7 @@ Testing
 +
 Documentation
 =
-Psydian MVP
+PsyDian MVP
 ```
 
 ---
@@ -688,7 +688,7 @@ Possible enhancements:
 
 - Multiple AI providers.
 - Local model support.
-- RAG over Psydian documentation.
+- RAG over PsyDian documentation.
 - Streaming responses.
 - Context memory.
 - More advanced troubleshooting workflows.
@@ -702,11 +702,11 @@ After the BIOS-based MVP is stable:
 ```text
 BIOS
  ↓
-Psydian
+PsyDian
 
 UEFI
  ↓
-Psydian
+PsyDian
 ```
 
 Both should eventually converge on the same kernel interface.
@@ -890,7 +890,7 @@ The team should not sacrifice the stability of the core MVP to complete optional
 
 # 19. Final Definition of Done
 
-Psydian MVP is considered complete when:
+PsyDian MVP is considered complete when:
 
 - The kernel builds reproducibly.
 - The kernel boots in QEMU.
@@ -900,7 +900,7 @@ Psydian MVP is considered complete when:
 - Shell interaction works.
 - Diagnostics are generated.
 - Controlled panic/exception scenarios are testable.
-- The AI Bridge communicates with Psydian.
+- The AI Bridge communicates with PsyDian.
 - The AI Bridge can call the configured AI provider.
 - AI responses are validated.
 - AI-generated commands cannot bypass shell validation.
@@ -950,7 +950,7 @@ The roadmap succeeds when the project reaches a stable demonstration state where
 ```text
 User
  ↓
-Psydian Shell
+PsyDian Shell
  ↓
 Kernel
  ↓
@@ -964,7 +964,7 @@ External AI
  ↓
 Validated Explanation / Suggestion
  ↓
-Psydian Shell
+PsyDian Shell
  ↓
 User
 ```
