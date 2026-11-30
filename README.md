@@ -187,3 +187,18 @@ The OJT presentation is in [Docs/presentation](Docs/presentation): [PowerPoint](
 
 - **Anurag Singh** — kernel, shell, core OS implementation
 - **Aditya Chauhan** — AI Bridge, AI integration, AI testing
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up, test and open a pull request, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for how we work together. To report a security problem, follow [SECURITY.md](SECURITY.md).
+
+## License
+
+PsyDian is dual-licensed under either of
+
+- [MIT License](LICENSE-MIT)
+- [Apache License, Version 2.0](LICENSE-APACHE)
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in PsyDian, as defined in the Apache-2.0 license, shall be dual-licensed as above, without any additional terms or conditions.
