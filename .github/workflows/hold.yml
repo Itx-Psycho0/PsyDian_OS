@@ -1,0 +1,29 @@
+name: Hold
+
+# "No hold" fails while the do-not-merge/hold label (set by /hold) is on the
+# pull request. Add it as a required status check in the main ruleset, and a
+# held pull request cannot be merged until someone comments /unhold.
+#
+# It only reads the labels from the event, so the read-only token GitHub gives
+# pull requests from forks is enough.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  hold:
+    name: No hold
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check for do-not-merge/hold
+        env:
+          HELD: ${{ contains(github.event.pull_request.labels.*.name, 'do-not-merge/hold') }}
+        run: |
+          if [ "$HELD" = "true" ]; then
+            echo "::error::This pull request is on hold. Comment /unhold to release it."
+            exit 1
+          fi
+          echo "Not on hold."

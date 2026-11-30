@@ -62,6 +62,33 @@ Before you open a pull request, run the tests for every part you changed. CI run
 
 A maintainer reviews every pull request. Expect questions and requests for changes; that is a normal part of the process. Once CI passes and the review is approved, a maintainer merges it.
 
+### Comment commands
+
+Members can steer issues and pull requests by writing a command on its own line in a comment (several commands can go in one comment). The bot answers with 👍 when a command worked, or with 😕 and a short reply explaining why not.
+
+| Command | What it does | Who can use it |
+|---|---|---|
+| `/lgtm` | Adds the `lgtm` label ("looks good to me") | members, not the author |
+| `/lgtm cancel` | Removes `lgtm` | members |
+| `/approve` | Adds the `approved` label | maintainers, not the author |
+| `/approve cancel` | Removes `approved` | maintainers |
+| `/hold` | Adds `do-not-merge/hold`; the **No hold** check then fails and the pull request cannot be merged | members |
+| `/unhold` | Removes the hold | members |
+| `/retest` | Re-runs failed CI jobs for the latest commit | members |
+| `/assign [@user ...]` | Assigns people, or yourself when no name is given | members |
+| `/unassign [@user ...]` | Removes assignees, or yourself when no name is given | members |
+| `/label name` | Adds an existing label, for example `/label bug` | members |
+| `/remove-label name` | Removes a label | members |
+| `/close`, `/reopen` | Closes or reopens the issue or pull request | members, or the author |
+| `/help` | Lists these commands | anyone |
+
+Notes:
+
+- Pushing new commits removes `lgtm`, so it always refers to the latest code.
+- `lgtm` and `approved` are signals for people. A real review with GitHub's **Approve** button is still what the merge rules require.
+- First-time contributors' CI runs need a maintainer to click **Approve and run** on the pull request (GitHub's built-in version of Prow's `/ok-to-test`).
+- The command logic lives in [.github/scripts/commands.js](.github/scripts/commands.js), with tests in `commands.test.js`.
+
 ## License
 
 PsyDian is dual-licensed under the [MIT License](LICENSE-MIT) or the [Apache License, Version 2.0](LICENSE-APACHE), at your option.
