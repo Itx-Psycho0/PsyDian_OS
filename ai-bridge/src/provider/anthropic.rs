@@ -4,12 +4,12 @@
 //! answer is constrained to the answer schema with structured outputs
 //! (`output_config.format`), and a `refusal` stop reason is reported as such.
 
-use super::{Provider, ProviderError, agent, http_error, retryable};
+use super::{Provider, ProviderError, agent, http_error, send_with_retry};
 use crate::config::Config;
 use crate::context::Context;
 use crate::prompt;
 use serde_json::{Value, json};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 pub const API_VERSION: &str = "2026-10-21";
 pub const FALLBACK_BETA: &str = "server-side-fallback-2026-07-01";
@@ -119,15 +119,8 @@ impl Provider for Anthropic {
             return Err(ProviderError::NotConfigured("no API key".into()));
         }
         let body = self.request_body(system, user);
-        let started = Instant::now();
-        let response = match self.send(&body, self.timeout) {
-            // One retry when the service is overloaded and time is left.
-            Err(error) if retryable(&error) && started.elapsed() < self.timeout / 3 => {
-                std::thread::sleep(Duration::from_millis(800));
-                self.send(&body, self.timeout.saturating_sub(started.elapsed()))?
-            }
-            other => other?,
-        };
+        // One retry when the service is overloaded and time is left.
+        let response = send_with_retry(self.timeout, |timeout| self.send(&body, timeout))?;
         answer_text(&response)
     }
 }

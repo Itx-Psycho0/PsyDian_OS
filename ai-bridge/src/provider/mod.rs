@@ -111,24 +111,7 @@ pub(crate) fn http_error(error: ureq::Error) -> ProviderError {
     match error {
         ureq::Error::Status(code, response) => {
             let body = response.into_string().unwrap_or_default();
-            let detail = serde_json::from_str::<serde_json::Value>(&body)
-                .ok()
-                .and_then(|v| {
-                    v.pointer("/error/message")
-                        .or_else(|| v.get("message"))
-                        .and_then(|m| m.as_str())
-                        .map(str::to_string)
-                })
-                .unwrap_or_else(|| format!("HTTP {code}"));
-            match code {
-                401 | 403 => ProviderError::Auth,
-                // Gemini answers a wrong key with 400 "API key not valid".
-                400 if detail.contains("API key") => ProviderError::Auth,
-                408 => ProviderError::Timeout,
-                429 => ProviderError::RateLimited,
-                400 | 404 | 413 | 422 => ProviderError::BadRequest(detail),
-                _ => ProviderError::Unavailable(format!("HTTP {code}: {detail}")),
-            }
+            status_error(code, &body)
         }
         ureq::Error::Transport(transport) => {
             let text = transport.to_string();
@@ -141,7 +124,131 @@ pub(crate) fn http_error(error: ureq::Error) -> ProviderError {
     }
 }
 
+/// Maps an HTTP error status and its body to a provider error.
+pub(crate) fn status_error(code: u16, body: &str) -> ProviderError {
+    let detail = error_message(body).unwrap_or_else(|| format!("HTTP {code}"));
+    match code {
+        401 | 403 => ProviderError::Auth,
+        // Gemini answers a wrong key with 400 "API key not valid".
+        400 if detail.contains("API key") => ProviderError::Auth,
+        408 => ProviderError::Timeout,
+        429 => ProviderError::RateLimited,
+        400 | 404 | 413 | 422 => ProviderError::BadRequest(detail),
+        _ => ProviderError::Unavailable(format!("HTTP {code}: {detail}")),
+    }
+}
+
+/// The human-readable message in an error body. Most services send
+/// `{"error": {"message": ...}}`; Gemini's OpenAI-compatible endpoint wraps
+/// that object in a one-element array.
+fn error_message(body: &str) -> Option<String> {
+    let value = serde_json::from_str::<serde_json::Value>(body).ok()?;
+    let object = match &value {
+        serde_json::Value::Array(items) => items.first()?,
+        other => other,
+    };
+    object
+        .pointer("/error/message")
+        .or_else(|| object.get("message"))
+        .and_then(|m| m.as_str())
+        .map(|m| m.trim().to_string())
+        .filter(|m| !m.is_empty())
+}
+
 /// Whether one quick retry is worth it (overloaded or a dropped connection).
 pub(crate) fn retryable(error: &ProviderError) -> bool {
     matches!(error, ProviderError::Unavailable(_))
+}
+
+/// Pause before the single retry.
+const RETRY_DELAY: Duration = Duration::from_millis(800);
+
+/// Runs `send` once and, if the service was overloaded or unreachable and
+/// less than a third of the time budget is used, once more with the time that
+/// is left. `send` gets the timeout for that attempt.
+pub(crate) fn send_with_retry<T>(
+    timeout: Duration,
+    mut send: impl FnMut(Duration) -> Result<T, ProviderError>,
+) -> Result<T, ProviderError> {
+    let started = std::time::Instant::now();
+    match send(timeout) {
+        Err(error) if retryable(&error) && started.elapsed() < timeout / 3 => {
+            std::thread::sleep(RETRY_DELAY);
+            send(timeout.saturating_sub(started.elapsed()))
+        }
+        other => other,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gemini_array_errors_keep_their_message() {
+        let body = r#"[{"error":{"code":503,"message":"This model is currently experiencing high demand.","status":"UNAVAILABLE"}}]"#;
+        assert_eq!(
+            status_error(503, body),
+            ProviderError::Unavailable(
+                "HTTP 503: This model is currently experiencing high demand.".into()
+            )
+        );
+        let bad_key = r#"[{"error":{"code":400,"message":"API key not valid. Please pass a valid API key."}}]"#;
+        assert_eq!(status_error(400, bad_key), ProviderError::Auth);
+    }
+
+    #[test]
+    fn object_errors_and_empty_bodies_still_work() {
+        let body = r#"{"error":{"type":"overloaded_error","message":"Overloaded"}}"#;
+        assert_eq!(
+            status_error(529, body),
+            ProviderError::Unavailable("HTTP 529: Overloaded".into())
+        );
+        assert_eq!(
+            status_error(502, ""),
+            ProviderError::Unavailable("HTTP 502: HTTP 502".into())
+        );
+        assert_eq!(status_error(429, "[]"), ProviderError::RateLimited);
+    }
+
+    #[test]
+    fn retries_once_when_the_service_is_overloaded() {
+        let mut calls = 0;
+        let result = send_with_retry(Duration::from_secs(30), |_| {
+            calls += 1;
+            if calls == 1 {
+                Err(ProviderError::Unavailable("HTTP 503: busy".into()))
+            } else {
+                Ok("answer")
+            }
+        });
+        assert_eq!(result, Ok("answer"));
+        assert_eq!(calls, 2);
+
+        // A second failure is reported, not retried again.
+        let mut calls = 0;
+        let result: Result<(), _> = send_with_retry(Duration::from_secs(30), |_| {
+            calls += 1;
+            Err(ProviderError::Unavailable("HTTP 503: busy".into()))
+        });
+        assert!(matches!(result, Err(ProviderError::Unavailable(_))));
+        assert_eq!(calls, 2);
+    }
+
+    #[test]
+    fn does_not_retry_errors_a_retry_cannot_fix() {
+        for error in [
+            ProviderError::Auth,
+            ProviderError::RateLimited,
+            ProviderError::Timeout,
+        ] {
+            let mut calls = 0;
+            let result: Result<(), _> = send_with_retry(Duration::from_secs(30), |_| {
+                calls += 1;
+                Err(error.clone())
+            });
+            assert_eq!(result, Err(error));
+            assert_eq!(calls, 1);
+        }
+    }
 }
