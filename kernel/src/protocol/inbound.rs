@@ -350,11 +350,20 @@ pub fn wait_for_reply(request: RequestId) -> Result<Reply, WaitError> {
 
     loop {
         poll();
-        match take_reply(request) {
-            Some(MailboxItem::Valid(Inbound::Response(response))) => return Ok(Reply::Answer(response)),
-            Some(MailboxItem::Valid(Inbound::Error(error))) => return Ok(Reply::BridgeError(error)),
-            Some(MailboxItem::Invalid(rejected)) => return Err(WaitError::Invalid(rejected.reason)),
-            Some(MailboxItem::Valid(Inbound::Status)) | None => {}
+        let reply = match take_reply(request) {
+            Some(MailboxItem::Valid(Inbound::Response(response))) => Some(Ok(Reply::Answer(response))),
+            Some(MailboxItem::Valid(Inbound::Error(error))) => Some(Ok(Reply::BridgeError(error))),
+            Some(MailboxItem::Invalid(rejected)) => Some(Err(WaitError::Invalid(rejected.reason))),
+            Some(MailboxItem::Valid(Inbound::Status)) | None => None,
+        };
+        if let Some(reply) = reply {
+            // The bridge starts each answer on a fresh line, and that line
+            // break arrives in the same burst as the frame, so it is still
+            // queued as an Enter key. Drop it (and anything else typed while
+            // waiting, as below), otherwise the shell reads it as an empty
+            // command line and prints a second prompt.
+            while input::try_read_key().is_some() {}
+            return reply;
         }
         while let Some(key) = input::try_read_key() {
             if key == Key::Interrupt {
