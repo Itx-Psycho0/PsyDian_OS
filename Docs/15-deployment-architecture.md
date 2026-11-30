@@ -178,7 +178,7 @@ Demo
 Anyone who wants to try or evaluate PsyDian installs it with one command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/PsyDianOS/PsyDian_OS/main/scripts/install.sh | bash
 ```
 
 `scripts/install.sh` performs these steps and skips any that are already done:

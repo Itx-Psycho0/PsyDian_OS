@@ -2,7 +2,7 @@
 
 **An AI-assisted operating-system prototype written in Rust for x86_64.**
 
-Website: **[itx-psycho0.github.io/PsyDian_OS](https://itx-psycho0.github.io/PsyDian_OS/)**
+Website: **[psydianos.github.io/PsyDian_OS](https://psydianos.github.io/PsyDian_OS/)**
 
 PsyDian is a small bare-metal kernel that boots in QEMU, gives you an interactive shell, and turns kernel failures into structured diagnostic records. A host-side AI Bridge reads those records over the serial port and asks an external AI service to explain them. The AI layer never runs inside the kernel and never executes commands on its own.
 
@@ -15,7 +15,7 @@ User -> PsyDian shell -> kernel -> diagnostic record -> serial channel -> AI Bri
 On Linux, macOS or Windows (inside WSL), open a terminal and run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/PsyDianOS/PsyDian_OS/main/scripts/install.sh | bash
 ```
 
 This installs everything PsyDian needs (QEMU, Rust, git, Python), downloads and builds PsyDian into `~/PsyDian_OS`, adds a `psydian` command and runs a short self-test. The first run takes a few minutes. Running it again updates an existing install.
