@@ -181,6 +181,8 @@ Docs/               project documentation (requirements, design, roadmap)
 
 Start with [Docs/01-project-overview.md](Docs/01-project-overview.md) and [Docs/17-roadmap.md](Docs/17-roadmap.md). The design is described in [Docs/06-hld.md](Docs/06-hld.md) and [Docs/09-lld.md](Docs/09-lld.md).
 
+The OJT presentation is in [Docs/presentation](Docs/presentation): [PowerPoint](Docs/presentation/PsyDian-OS-OJT-Presentation.pptx) (with speaker notes) and [PDF](Docs/presentation/PsyDian-OS-OJT-Presentation.pdf).
+
 ## Team
 
 - **Anurag Singh** — kernel, shell, core OS implementation
