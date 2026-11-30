@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Host-side AI Bridge for PsyDian: answers the kernel's ai requests with an external AI service"
 publish = false
+license = "MIT OR Apache-2.0"
 
 # A separate workspace: the bridge is a normal host program and must not be
 # built for the kernel's bare-metal target.
