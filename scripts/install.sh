@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PsyDian one-command installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/PsyDianOS/PsyDian_OS/main/scripts/install.sh | bash
 #
 # What it does, skipping anything that is already there:
 #   1. installs QEMU, git, Python 3, curl and a C linker with the system
@@ -30,7 +30,7 @@ set -euo pipefail
 main() {
 
 PSYDIAN_DIR="${PSYDIAN_DIR:-$HOME/PsyDian_OS}"
-PSYDIAN_REPO="${PSYDIAN_REPO:-https://github.com/Itx-Psycho0/PsyDian_OS.git}"
+PSYDIAN_REPO="${PSYDIAN_REPO:-https://github.com/PsyDianOS/PsyDian_OS.git}"
 PSYDIAN_BRANCH="${PSYDIAN_BRANCH:-main}"
 BIN_DIR="$HOME/.local/bin"
 
