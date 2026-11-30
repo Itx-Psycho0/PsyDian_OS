@@ -1,9 +1,9 @@
-# Psydian AI Bridge
+# PsyDian AI Bridge
 
-The host-side program between the Psydian kernel and an AI service. The kernel never talks to the network and never sees an API key. The bridge reads the kernel's serial frames, asks the AI and sends back one checked answer per question.
+The host-side program between the PsyDian kernel and an AI service. The kernel never talks to the network and never sees an API key. The bridge reads the kernel's serial frames, asks the AI and sends back one checked answer per question.
 
 ```text
-Psydian kernel ──serial (@PSY frames)──► AI Bridge ──HTTPS──► AI service (free Gemini by default)
+PsyDian kernel ──serial (@PSY frames)──► AI Bridge ──HTTPS──► AI service (free Gemini by default)
       ▲                                      │
       └──── ai_response / error frame ◄──────┘
 ```
@@ -22,7 +22,7 @@ It asks for the service and its key and saves them to `~/.config/psydian/ai.env`
 psydian ai
 ```
 
-Then, in the Psydian shell:
+Then, in the PsyDian shell:
 
 ```text
 psydian> fault-test heap          (confirm with y)
@@ -83,7 +83,7 @@ Without an API key the bridge still starts. Every question then gets an `AI_NOT_
 
    A `refusal` stop reason becomes `AI_REFUSED`.
 5. **validation**: the answer must be a JSON object with a non-empty `summary`. Text is converted to plain printable ASCII and cut to the kernel's limits (summary 480, at most 4 suggestions of 160, 3 commands of 80). The frame must fit the kernel's 2048-byte buffer.
-6. **safety**: suggested commands must be one Psydian command line. Unknown commands (`rm -rf /`), shell syntax (`;`, `|`, `$`…) and destructive commands (`panic-test`, `fault-test`) are dropped. Sensitive or privileged ones (`ai`, `shutdown`) set `requiresConfirmation`. The kernel checks every suggestion again before `run <n>`, so the AI never gets execution authority.
+6. **safety**: suggested commands must be one PsyDian command line. Unknown commands (`rm -rf /`), shell syntax (`;`, `|`, `$`…) and destructive commands (`panic-test`, `fault-test`) are dropped. Sensitive or privileged ones (`ai`, `shutdown`) set `requiresConfirmation`. The kernel checks every suggestion again before `run <n>`, so the AI never gets execution authority.
 7. The `ai_response` frame goes back to the kernel. Any failure becomes an `error` frame instead.
 
 | Error code | When |

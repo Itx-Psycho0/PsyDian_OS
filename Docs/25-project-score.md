@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the evaluation framework for the Psydian project.
+This document defines the evaluation framework for the PsyDian project.
 
 The purpose is to evaluate the project using measurable criteria covering:
 
@@ -437,7 +437,7 @@ Evaluate:
 Evaluate whether:
 
 - AI failure does not crash the kernel.
-- Bridge failure does not automatically crash Psydian.
+- Bridge failure does not automatically crash PsyDian.
 - Communication failures are handled safely.
 
 ## 9.7 Security Testing — 1 Point
@@ -496,7 +496,7 @@ AI Provider
  ↓
 Validated Response
  ↓
-Psydian
+PsyDian
 ```
 
 ## 10.5 Regression / Quality — 2 Points
@@ -651,7 +651,7 @@ The project should be considered incomplete regardless of total score if one of 
 - Kernel cannot boot in the supported environment.
 - Core shell cannot operate.
 - Required diagnostics cannot be produced.
-- AI Bridge cannot communicate with Psydian for the intended MVP flow.
+- AI Bridge cannot communicate with PsyDian for the intended MVP flow.
 - AI output can directly bypass command validation.
 - API secrets are committed or exposed.
 - Final system cannot be demonstrated reproducibly.
@@ -1002,7 +1002,7 @@ Do not prioritize cosmetic or optional features while mandatory functionality is
 
 # 26. Final Success Definition
 
-Psydian should be considered a strong project when it demonstrates:
+PsyDian should be considered a strong project when it demonstrates:
 
 ```text
 Real Kernel
@@ -1048,4 +1048,4 @@ Can the team defend the trade-offs?
 
 The objective is not to maximize feature count.
 
-The objective is to deliver a technically coherent, demonstrable, secure, and well-understood Psydian MVP within the 8-week project constraint.
+The objective is to deliver a technically coherent, demonstrable, secure, and well-understood PsyDian MVP within the 8-week project constraint.

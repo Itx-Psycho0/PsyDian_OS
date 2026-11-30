@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-Psydian is a bare-metal operating-system prototype and therefore does not require a conventional application database for its core MVP.
+PsyDian is a bare-metal operating-system prototype and therefore does not require a conventional application database for its core MVP.
 
-Instead of introducing a database such as MongoDB or PostgreSQL without a concrete requirement, Psydian will use structured in-memory data, kernel data structures, diagnostic records, communication messages, and configuration data appropriate to an operating-system environment.
+Instead of introducing a database such as MongoDB or PostgreSQL without a concrete requirement, PsyDian will use structured in-memory data, kernel data structures, diagnostic records, communication messages, and configuration data appropriate to an operating-system environment.
 
 The data design is therefore divided into:
 
@@ -252,7 +252,7 @@ For the earliest kernel implementation, logs may be emitted directly to serial o
 
 # 8. Diagnostic Data
 
-Diagnostics are one of the most important data models in Psydian because they form the bridge between kernel failures and AI-assisted analysis.
+Diagnostics are one of the most important data models in PsyDian because they form the bridge between kernel failures and AI-assisted analysis.
 
 ## 8.1 Diagnostic Record
 
@@ -464,7 +464,7 @@ UNSUPPORTED_OPERATION
 
 # 15. Configuration Data
 
-Psydian will require configuration values for the host-side AI Bridge.
+PsyDian will require configuration values for the host-side AI Bridge.
 
 Examples include:
 
@@ -515,7 +515,7 @@ Persistence is optional for the MVP and should only be added if it provides a co
 
 ## 16.3 Future Persistent Storage
 
-If Psydian later gains a filesystem, persistent storage could contain:
+If PsyDian later gains a filesystem, persistent storage could contain:
 
 ```text
 config/
@@ -655,7 +655,7 @@ The exact data structures will be selected during implementation based on subsys
 
 # 20. Data Security
 
-Psydian will follow these data-handling rules:
+PsyDian will follow these data-handling rules:
 
 - Do not transmit unnecessary kernel data to external AI services.
 - Do not store API credentials inside the kernel.
@@ -670,7 +670,7 @@ Psydian will follow these data-handling rules:
 
 # 21. Data Design for Scalability
 
-Psydian does not require a traditional database for the MVP.
+PsyDian does not require a traditional database for the MVP.
 
 Scalability should instead be considered at the architectural boundaries:
 
@@ -709,12 +709,12 @@ A database may become useful only if future versions introduce features such as:
 - System telemetry.
 - Multi-user support.
 - Remote monitoring.
-- Centralized diagnostics from multiple Psydian instances.
+- Centralized diagnostics from multiple PsyDian instances.
 
 For the current MVP, introducing a database would add complexity without solving a core requirement.
 
 Therefore:
 
-> **Psydian MVP does not require a database.**
+> **PsyDian MVP does not require a database.**
 
 The primary data model is composed of kernel runtime structures and structured communication records.

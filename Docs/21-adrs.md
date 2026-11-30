@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Architecture Decision Records document important technical decisions made during the development of Psydian.
+Architecture Decision Records document important technical decisions made during the development of PsyDian.
 
 An ADR records:
 
@@ -82,7 +82,7 @@ DEPRECATED
 
 ## Context
 
-Psydian requires low-level control over CPU execution, memory management, interrupts, device interaction, and kernel initialization.
+PsyDian requires low-level control over CPU execution, memory management, interrupts, device interaction, and kernel initialization.
 
 The project also needs a language suitable for systems programming and bare-metal development.
 
@@ -127,7 +127,7 @@ Advantages:
 
 ## Decision
 
-Use **Rust** as the primary implementation language for the Psydian kernel.
+Use **Rust** as the primary implementation language for the PsyDian kernel.
 
 ## Decision Rationale
 
@@ -168,7 +168,7 @@ TR-003
 
 ## Context
 
-The Psydian kernel runs without an underlying operating system.
+The PsyDian kernel runs without an underlying operating system.
 
 The standard Rust library depends on operating-system services that are not available to a freestanding kernel.
 
@@ -313,7 +313,7 @@ The project's main objective is the kernel and AI-assisted diagnostic architectu
 
 ## Decision
 
-Use the Rust bootloader ecosystem to generate/load the bootable Psydian kernel image.
+Use the Rust bootloader ecosystem to generate/load the bootable PsyDian kernel image.
 
 ## Decision Rationale
 
@@ -342,7 +342,7 @@ This allows the team to focus on kernel functionality while still producing a re
 
 ## Context
 
-The Psydian kernel does not initially contain:
+The PsyDian kernel does not initially contain:
 
 - TCP/IP.
 - DNS.
@@ -544,7 +544,7 @@ A diagnostic assistant must not become a single point of failure for the operati
 
 ## Decision
 
-Core Psydian kernel and shell functionality shall remain operational when the AI service is unavailable.
+Core PsyDian kernel and shell functionality shall remain operational when the AI service is unavailable.
 
 ## Expected Behavior
 
@@ -629,7 +629,7 @@ Voice can be added after the core kernel, shell, diagnostics, and AI Bridge are 
 
 ## Context
 
-The mentor documentation template contains a database-design section, but Psydian's core functionality does not require a conventional application database.
+The mentor documentation template contains a database-design section, but PsyDian's core functionality does not require a conventional application database.
 
 The MVP is primarily a kernel and host-side AI system.
 
@@ -639,7 +639,7 @@ Do not introduce MongoDB, PostgreSQL, or another conventional database solely to
 
 ## Data Model Instead
 
-Psydian will use:
+PsyDian will use:
 
 ```text
 Kernel Runtime Structures
@@ -819,7 +819,7 @@ Avoid unnecessary decisions that permanently constrain future architecture.
 
 ### Scope-Aware
 
-The best architecture for Psydian is the architecture that can realistically be implemented and validated within the 8-week MVP.
+The best architecture for PsyDian is the architecture that can realistically be implemented and validated within the 8-week MVP.
 
 ### Security-Aware
 

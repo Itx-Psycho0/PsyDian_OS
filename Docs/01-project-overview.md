@@ -1,4 +1,4 @@
-# Psydian_OS :- Complete Project Documentation
+# PsyDian_OS :- Complete Project Documentation
 
 **Track:** Systems / Generative AI  
 **Domain:** Operating Systems / Artificial Intelligence  
@@ -10,11 +10,11 @@
 
 ## Project Description
 
-Designing and implementing Psydian, an AI-assisted operating-system prototype built primarily in Rust for the x86_64 architecture. The project focuses on developing a minimal bare-metal kernel that runs in QEMU, provides a command-line shell and system diagnostics, and connects to an external AI service through a host-side AI Bridge.
+Designing and implementing PsyDian, an AI-assisted operating-system prototype built primarily in Rust for the x86_64 architecture. The project focuses on developing a minimal bare-metal kernel that runs in QEMU, provides a command-line shell and system diagnostics, and connects to an external AI service through a host-side AI Bridge.
 
 The system is designed to assist users with system interaction, troubleshooting, and diagnostic analysis. Core operating-system functionality remains independent of the AI layer, while AI-generated responses are treated as untrusted suggestions and potentially privileged actions require normal command validation and user confirmation.
 
-# Psydian_OS - Project Overview
+# PsyDian_OS - Project Overview
 
 ## Project Identity
 
@@ -32,23 +32,23 @@ The system is designed to assist users with system interaction, troubleshooting,
 
 ## Executive Summary
 
-Psydian is an AI-assisted operating-system prototype written primarily in Rust. The project aims to build a minimal x86_64 operating-system environment with a custom kernel, command-line shell, system diagnostics, and an external AI assistance layer.
+PsyDian is an AI-assisted operating-system prototype written primarily in Rust. The project aims to build a minimal x86_64 operating-system environment with a custom kernel, command-line shell, system diagnostics, and an external AI assistance layer.
 
-The core idea is to make system interaction more intelligent by allowing users to request explanations, troubleshooting assistance, and diagnostic analysis through a familiar command-line interface. Instead of placing AI functionality directly inside the privileged kernel, Psydian uses a host-side AI Bridge that communicates with the operating system through a controlled communication channel and connects to an external AI service through the host system's network stack.
+The core idea is to make system interaction more intelligent by allowing users to request explanations, troubleshooting assistance, and diagnostic analysis through a familiar command-line interface. Instead of placing AI functionality directly inside the privileged kernel, PsyDian uses a host-side AI Bridge that communicates with the operating system through a controlled communication channel and connects to an external AI service through the host system's network stack.
 
 The project is designed as a decision-support and assistance system rather than an autonomous system. AI-generated responses are treated as untrusted suggestions, while command validation and user confirmation remain responsible for preventing unsafe or unintended operations.
 
 ## Core System Flow
 
-User → Psydian Shell → Psydian Kernel → System Diagnostics → Serial / Diagnostic Channel → Host-side AI Bridge → External AI Service → AI Response → AI Bridge → Psydian → Shell → User
+User → PsyDian Shell → PsyDian Kernel → System Diagnostics → Serial / Diagnostic Channel → Host-side AI Bridge → External AI Service → AI Response → AI Bridge → PsyDian → Shell → User
 
 For normal system operations, the AI layer is not required:
 
-User → Psydian Shell → Psydian Kernel → Kernel Subsystem → Result → User
+User → PsyDian Shell → PsyDian Kernel → Kernel Subsystem → Result → User
 
 ## MVP
 
-1. Bootable x86_64 Psydian kernel running in QEMU.
+1. Bootable x86_64 PsyDian kernel running in QEMU.
 2. Rust-based bare-metal kernel foundation.
 3. Kernel serial communication.
 4. Kernel logging and diagnostic output.
@@ -58,7 +58,7 @@ User → Psydian Shell → Psydian Kernel → Kernel Subsystem → Result → Us
 8. Interactive command-line shell.
 9. Structured kernel diagnostic records.
 10. Host-side AI Bridge.
-11. Communication between Psydian and the AI Bridge.
+11. Communication between PsyDian and the AI Bridge.
 12. External AI API integration through the host system.
 13. AI-assisted system diagnostics and explanations.
 14. Validation of AI-generated responses and suggested commands.

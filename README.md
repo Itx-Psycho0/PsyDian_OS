@@ -1,13 +1,13 @@
-# Psydian
+# PsyDian
 
 **An AI-assisted operating-system prototype written in Rust for x86_64.**
 
 Website: **[itx-psycho0.github.io/PsyDian_OS](https://itx-psycho0.github.io/PsyDian_OS/)**
 
-Psydian is a small bare-metal kernel that boots in QEMU, gives you an interactive shell, and turns kernel failures into structured diagnostic records. A host-side AI Bridge reads those records over the serial port and asks an external AI service to explain them. The AI layer never runs inside the kernel and never executes commands on its own.
+PsyDian is a small bare-metal kernel that boots in QEMU, gives you an interactive shell, and turns kernel failures into structured diagnostic records. A host-side AI Bridge reads those records over the serial port and asks an external AI service to explain them. The AI layer never runs inside the kernel and never executes commands on its own.
 
 ```text
-User -> Psydian shell -> kernel -> diagnostic record -> serial channel -> AI Bridge -> AI service
+User -> PsyDian shell -> kernel -> diagnostic record -> serial channel -> AI Bridge -> AI service
 ```
 
 ## Quick start (one command)
@@ -18,13 +18,13 @@ On Linux, macOS or Windows (inside WSL), open a terminal and run:
 curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
 ```
 
-This installs everything Psydian needs (QEMU, Rust, git, Python), downloads and builds Psydian into `~/PsyDian_OS`, adds a `psydian` command and runs a short self-test. The first run takes a few minutes. Running it again updates an existing install.
+This installs everything PsyDian needs (QEMU, Rust, git, Python), downloads and builds PsyDian into `~/PsyDian_OS`, adds a `psydian` command and runs a short self-test. The first run takes a few minutes. Running it again updates an existing install.
 
 Then:
 
 | Command | What it does |
 |---|---|
-| `psydian` | Boot Psydian (QEMU window if there is a display, otherwise in the terminal) |
+| `psydian` | Boot PsyDian (QEMU window if there is a display, otherwise in the terminal) |
 | `psydian demo` | Boot with a mock AI Bridge: try `ai hello`, then `run 1` |
 | `psydian ai-setup` | Choose the AI service once: free Gemini (default), OmniRoute, OpenRouter or a local Ollama model. Saves the key to `~/.config/psydian/ai.env` |
 | `psydian ai` | Boot with the real AI Bridge (`ai-bridge/`). Add `--window` for a QEMU window |
@@ -33,7 +33,7 @@ Then:
 | `psydian test` | Full kernel test suite |
 | `psydian update` | Download the latest version and rebuild |
 
-Inside Psydian, type `help` to list the shell commands and `shutdown` to quit.
+Inside PsyDian, type `help` to list the shell commands and `shutdown` to quit.
 
 **Windows:** run `wsl --install` in PowerShell (as administrator), restart, open "Ubuntu" from the Start menu and run the command there.
 
@@ -70,7 +70,7 @@ Builds the kernel and a bootable BIOS disk image.
 cargo run
 ```
 
-Boots Psydian in a QEMU window. The serial port is attached to your terminal, so you can type commands either in the QEMU window or directly in the terminal.
+Boots PsyDian in a QEMU window. The serial port is attached to your terminal, so you can type commands either in the QEMU window or directly in the terminal.
 
 ```bash
 cargo run -- --headless
@@ -94,7 +94,7 @@ Runs every kernel unit and integration test inside QEMU.
 python3 scripts/mock-bridge.py
 ```
 
-Boots Psydian headless with a mock AI Bridge attached, so `ai` questions get canned answers and you can try `run`. No AI service or API key is needed. The real AI Bridge is developed separately.
+Boots PsyDian headless with a mock AI Bridge attached, so `ai` questions get canned answers and you can try `run`. No AI service or API key is needed. The real AI Bridge is developed separately.
 
 ```bash
 python3 scripts/mock-bridge.py --check

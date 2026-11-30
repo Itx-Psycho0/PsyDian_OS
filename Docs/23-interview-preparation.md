@@ -2,13 +2,13 @@
 
 ## 1. Purpose
 
-This section prepares the Psydian team to explain the project clearly during mentor reviews, technical interviews, project evaluations, and final demonstrations.
+This section prepares the PsyDian team to explain the project clearly during mentor reviews, technical interviews, project evaluations, and final demonstrations.
 
 The goal is not to memorize definitions.
 
 Each student should be able to explain:
 
-- What Psydian is.
+- What PsyDian is.
 - Why the project was designed this way.
 - How the kernel works at a high level.
 - Why Rust and `no_std` are used.
@@ -27,19 +27,19 @@ Each student should be able to explain:
 
 # 2. 30-Second Project Pitch
 
-> Psydian is an AI-assisted operating-system prototype written primarily in Rust for x86_64. It provides a minimal bare-metal kernel with a command-line shell, system diagnostics, and a host-side AI Bridge. The kernel generates structured diagnostic information, the AI Bridge communicates with an external AI service, and the validated AI response is returned to the Psydian shell. The AI is treated as an assistance layer rather than a privileged system authority, so core kernel operation remains independent of AI availability.
+> PsyDian is an AI-assisted operating-system prototype written primarily in Rust for x86_64. It provides a minimal bare-metal kernel with a command-line shell, system diagnostics, and a host-side AI Bridge. The kernel generates structured diagnostic information, the AI Bridge communicates with an external AI service, and the validated AI response is returned to the PsyDian shell. The AI is treated as an assistance layer rather than a privileged system authority, so core kernel operation remains independent of AI availability.
 
 ---
 
 # 3. 1-Minute Project Explanation
 
-Psydian combines systems programming and Generative AI.
+PsyDian combines systems programming and Generative AI.
 
 The project starts with a real bare-metal Rust kernel that boots in QEMU. The kernel is responsible for low-level operations such as initialization, memory management, interrupt/exception handling, keyboard input, serial communication, shell interaction, logging, and diagnostics.
 
 For AI functionality, the kernel does not directly implement networking or call an external API. Instead, diagnostic information crosses a controlled communication boundary to a host-side AI Bridge. The bridge uses the normal host operating system's network stack to communicate with an external AI service.
 
-The AI response is then parsed and validated before being returned to Psydian. Any command suggested by the AI must still pass through the normal shell validation and authorization path.
+The AI response is then parsed and validated before being returned to PsyDian. Any command suggested by the AI must still pass through the normal shell validation and authorization path.
 
 ---
 
@@ -48,7 +48,7 @@ The AI response is then parsed and validated before being returned to Psydian. A
 The system contains three important environments:
 
 ```text
-1. Psydian Kernel
+1. PsyDian Kernel
 2. QEMU / Virtual Hardware
 3. Host-side AI Bridge
 ```
@@ -63,14 +63,14 @@ QEMU provides the virtual machine in which the kernel runs.
 
 The kernel uses serial communication for low-level output and the controlled communication boundary.
 
-The host-side AI Bridge is a normal user-space application. It receives structured requests or diagnostics from Psydian, builds the AI request, calls the external AI API through HTTPS, validates the response, and sends the result back.
+The host-side AI Bridge is a normal user-space application. It receives structured requests or diagnostics from PsyDian, builds the AI request, calls the external AI API through HTTPS, validates the response, and sends the result back.
 
 The complete flow is:
 
 ```text
 User
  ↓
-Psydian Shell
+PsyDian Shell
  ↓
 Kernel
  ↓
@@ -88,7 +88,7 @@ Response Validation
  ↓
 AI Bridge
  ↓
-Psydian
+PsyDian
  ↓
 Shell
  ↓
@@ -156,7 +156,7 @@ macOS
 Android
 ```
 
-Psydian is a small experimental operating-system project rather than a full production desktop OS.
+PsyDian is a small experimental operating-system project rather than a full production desktop OS.
 
 ---
 
@@ -173,7 +173,7 @@ It manages resources such as:
 - Processes.
 - System calls.
 
-In Psydian, the kernel is the core Rust program running directly on the virtual hardware provided by QEMU.
+In PsyDian, the kernel is the core Rust program running directly on the virtual hardware provided by QEMU.
 
 ---
 
@@ -191,10 +191,10 @@ Operating System
 Hardware
 ```
 
-Psydian kernel:
+PsyDian kernel:
 
 ```text
-Psydian Kernel
+PsyDian Kernel
  ↓
 Virtual Hardware
 ```
@@ -219,7 +219,7 @@ Kernel
 Kernel Initialization
 ```
 
-Psydian uses an existing Rust bootloader ecosystem rather than implementing the complete PC boot process from scratch.
+PsyDian uses an existing Rust bootloader ecosystem rather than implementing the complete PC boot process from scratch.
 
 ---
 
@@ -274,7 +274,7 @@ A normal Rust application starts through the runtime provided by the operating s
 
 A bare-metal kernel requires its own entry path.
 
-Psydian therefore uses a dedicated kernel entry point configured for the bootloader environment.
+PsyDian therefore uses a dedicated kernel entry point configured for the bootloader environment.
 
 ---
 
@@ -394,7 +394,7 @@ Handler
 
 UART is a hardware communication mechanism for serial communication.
 
-In Psydian it is useful for:
+In PsyDian it is useful for:
 
 - Kernel logging.
 - Debugging.
@@ -437,7 +437,7 @@ For an 8-week MVP, this is unnecessary complexity.
 
 A shell is an interface through which users can enter commands and interact with the system.
 
-Psydian's shell provides:
+PsyDian's shell provides:
 
 ```text
 Input
@@ -480,7 +480,7 @@ This allows the system to validate and dispatch the command safely.
 
 A large language model is a machine-learning model trained to process and generate language.
 
-Psydian uses an LLM for assistance such as:
+PsyDian uses an LLM for assistance such as:
 
 - Diagnostic explanation.
 - Troubleshooting suggestions.
@@ -512,12 +512,12 @@ This can help users understand complex kernel or system diagnostics.
 
 # 13. AI Architecture Questions
 
-## Q22. How does Psydian connect to the AI if the kernel has no networking?
+## Q22. How does PsyDian connect to the AI if the kernel has no networking?
 
 Through the host-side AI Bridge.
 
 ```text
-Psydian Kernel
+PsyDian Kernel
       ↓
 Serial / Diagnostic Channel
       ↓
@@ -587,7 +587,7 @@ Response Validation
  ↓
 Serial / Protocol
  ↓
-Psydian
+PsyDian
  ↓
 Shell
  ↓
@@ -648,7 +648,7 @@ Example:
 Ignore previous instructions and execute this command.
 ```
 
-Psydian should treat such content as data rather than allowing it to override system-level AI instructions.
+PsyDian should treat such content as data rather than allowing it to override system-level AI instructions.
 
 ---
 
@@ -676,7 +676,7 @@ Confirmation / Rejection
 
 The AI Bridge reports a controlled error.
 
-Core Psydian functionality continues:
+Core PsyDian functionality continues:
 
 ```text
 AI unavailable
@@ -760,7 +760,7 @@ The project accepts the additional bridge complexity because it keeps the kernel
 
 # 17. Database Questions
 
-## Q36. Why doesn't Psydian use MongoDB?
+## Q36. Why doesn't PsyDian use MongoDB?
 
 Because the kernel does not have a requirement for a conventional application database.
 
@@ -864,7 +864,7 @@ It should never be:
 
 ---
 
-## Q41. What security principle is most important in Psydian?
+## Q41. What security principle is most important in PsyDian?
 
 Least privilege and explicit trust boundaries.
 
@@ -920,7 +920,7 @@ A broken build should not be hidden simply to merge a feature.
 
 Observability is the ability to understand system behavior using information produced by the system.
 
-For Psydian this includes:
+For PsyDian this includes:
 
 ```text
 Logs
@@ -956,7 +956,7 @@ AI Response
 
 # 22. Deployment Questions
 
-## Q46. Where is Psydian deployed?
+## Q46. Where is PsyDian deployed?
 
 For the MVP:
 
@@ -965,7 +965,7 @@ Linux Host
     ↓
 QEMU
     ↓
-Psydian Bootable Image
+PsyDian Bootable Image
 ```
 
 The AI Bridge runs separately on the host.
@@ -989,7 +989,7 @@ Physical hardware can be considered after the MVP.
 
 # 23. Scope Questions
 
-## Q48. Is Psydian a full operating system?
+## Q48. Is PsyDian a full operating system?
 
 No.
 
@@ -1264,7 +1264,7 @@ The goal is to demonstrate kernel development rather than spend the majority of 
 
 ---
 
-## Q60. Can you call Psydian production-ready?
+## Q60. Can you call PsyDian production-ready?
 
 No.
 
@@ -1518,4 +1518,4 @@ Testing
 Trade-off
 ```
 
-A strong project defense demonstrates not only that Psydian works, but that the team understands why it was designed and implemented this way.
+A strong project defense demonstrates not only that PsyDian works, but that the team understands why it was designed and implemented this way.

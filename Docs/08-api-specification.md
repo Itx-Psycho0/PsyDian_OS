@@ -2,12 +2,12 @@
 
 ## 1. Purpose
 
-The Psydian API layer is part of the host-side AI Bridge rather than the bare-metal kernel.
+The PsyDian API layer is part of the host-side AI Bridge rather than the bare-metal kernel.
 
 The kernel does not directly expose a conventional HTTP API in the MVP. Instead, communication is separated into two boundaries:
 
 ```text
-Psydian Kernel
+PsyDian Kernel
       ↓
 Serial / Diagnostic Protocol
       ↓
@@ -99,7 +99,7 @@ The exact implementation may use Rust functions, traits, modules, or another app
 
 ## 5.1 Purpose
 
-Used when Psydian sends diagnostic information for AI-assisted analysis.
+Used when PsyDian sends diagnostic information for AI-assisted analysis.
 
 Conceptual operation:
 
@@ -111,7 +111,7 @@ The actual endpoint shall be determined by the selected AI provider.
 
 ## 5.2 Request Concept
 
-The AI Bridge shall construct the provider-specific request from validated Psydian context.
+The AI Bridge shall construct the provider-specific request from validated PsyDian context.
 
 Conceptual internal request:
 
@@ -140,7 +140,7 @@ Possible context:
 ```json
 {
   "system": {
-    "name": "Psydian",
+    "name": "PsyDian",
     "architecture": "x86_64"
   },
   "diagnostic": {
@@ -531,7 +531,7 @@ AI Bridge
     ↓
 Suggested Command
     ↓
-Psydian
+PsyDian
     ↓
 Shell Parser
     ↓
@@ -603,7 +603,7 @@ psydian> run 3
 
 The API layer shall follow these rules:
 
-- Never expose the API key to Psydian.
+- Never expose the API key to PsyDian.
 - Never embed external API credentials in the kernel.
 - Validate all external responses.
 - Limit the information sent to the external service.
@@ -694,7 +694,7 @@ The core communication path does not depend on the bridge exposing an HTTP serve
 
 The external provider API version should be configurable rather than hard-coded into the kernel.
 
-The Psydian internal protocol should include its own version field:
+The PsyDian internal protocol should include its own version field:
 
 ```json
 {
@@ -741,7 +741,7 @@ This allows a provider to be replaced without changing the kernel communication 
 ```text
 User
   ↓
-Psydian Shell
+PsyDian Shell
   ↓
 Kernel
   ↓
@@ -771,7 +771,7 @@ AI Bridge
   ↓
 Serial / Local Protocol
   ↓
-Psydian Shell
+PsyDian Shell
   ↓
 User
 ```
@@ -805,7 +805,7 @@ User
 For the 8-week MVP, the required API boundary is intentionally small:
 
 ```text
-Psydian
+PsyDian
    ↓
 Diagnostic / AI Request
    ↓
@@ -815,7 +815,7 @@ One configured external AI provider
    ↓
 Validated AI Response
    ↓
-Psydian
+PsyDian
 ```
 
 Advanced features such as multiple simultaneous providers, API gateways, distributed request queues, streaming response infrastructure, and enterprise API management are future scope.
@@ -837,7 +837,7 @@ AI API Unavailable
       ↓
 AI assistance unavailable
       ↓
-Core Psydian shell/kernel remains operational
+Core PsyDian shell/kernel remains operational
 ```
 
-This separation is a fundamental requirement of the Psydian architecture.
+This separation is a fundamental requirement of the PsyDian architecture.

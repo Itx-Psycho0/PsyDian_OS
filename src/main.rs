@@ -1,4 +1,4 @@
-//! Host-side launcher for Psydian.
+//! Host-side launcher for PsyDian.
 //!
 //! * `cargo run`                 boots the kernel image in a QEMU window, with the
 //!                               serial port attached to this terminal.

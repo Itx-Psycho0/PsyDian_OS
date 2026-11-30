@@ -2,11 +2,11 @@
 
 ## 1. Executive Summary
 
-Psydian is an AI-assisted operating-system prototype designed to provide a more intelligent and interactive system experience while demonstrating core operating-system and systems-programming concepts. The project focuses on building a minimal x86_64 operating-system environment in Rust, running it through QEMU, and providing users with a command-line interface supported by system diagnostics and external AI assistance.
+PsyDian is an AI-assisted operating-system prototype designed to provide a more intelligent and interactive system experience while demonstrating core operating-system and systems-programming concepts. The project focuses on building a minimal x86_64 operating-system environment in Rust, running it through QEMU, and providing users with a command-line interface supported by system diagnostics and external AI assistance.
 
 The system is intended to help users understand and interact with operating-system behavior through a combination of traditional command-line interaction and AI-assisted troubleshooting. Users can execute supported system commands normally, while diagnostic information such as kernel logs and panic information can be passed through a controlled communication channel to a host-side AI Bridge. The AI Bridge communicates with an external AI service and returns explanations or recommendations to the system interface.
 
-Psydian is designed as an assistance system rather than an autonomous operating system. The kernel remains independent from the external AI service, AI-generated responses are treated as untrusted information, and potentially privileged or destructive actions require normal validation and explicit user confirmation.
+PsyDian is designed as an assistance system rather than an autonomous operating system. The kernel remains independent from the external AI service, AI-generated responses are treated as untrusted information, and potentially privileged or destructive actions require normal validation and explicit user confirmation.
 
 The project will be developed incrementally over an 8-week period, prioritizing a functional kernel foundation, shell interaction, diagnostics, AI-assisted analysis, reliability, security, and a demonstrable end-to-end workflow.
 
@@ -16,13 +16,13 @@ Traditional command-line operating systems require users to understand commands,
 
 At the same time, modern AI systems are capable of explaining technical information and generating troubleshooting guidance, but they are normally external to the operating-system execution environment. Directly embedding external AI communication into a bare-metal kernel would introduce unnecessary complexity, networking dependencies, and security risks.
 
-Psydian addresses this problem by combining a minimal Rust-based operating-system environment with a separate AI assistance layer. The system can generate structured diagnostics, transfer selected information through a controlled communication channel, allow a host-side AI Bridge to communicate with an external AI service, and return the resulting explanation to the user.
+PsyDian addresses this problem by combining a minimal Rust-based operating-system environment with a separate AI assistance layer. The system can generate structured diagnostics, transfer selected information through a controlled communication channel, allow a host-side AI Bridge to communicate with an external AI service, and return the resulting explanation to the user.
 
 ## 3. Vision
 
 Build a lightweight and modular operating-system prototype that combines traditional low-level operating-system functionality with an AI-assisted troubleshooting experience.
 
-The long-term vision is for Psydian to provide a system interface where users can interact with the operating system naturally, understand system behavior through contextual explanations, and receive intelligent diagnostic assistance without giving an external AI direct control over the privileged kernel.
+The long-term vision is for PsyDian to provide a system interface where users can interact with the operating system naturally, understand system behavior through contextual explanations, and receive intelligent diagnostic assistance without giving an external AI direct control over the privileged kernel.
 
 ## 4. Objectives
 
@@ -32,7 +32,7 @@ The long-term vision is for Psydian to provide a system interface where users ca
 - Provide an interactive command-line shell.
 - Implement kernel logging and structured diagnostics.
 - Implement controlled panic and exception diagnostics.
-- Establish a controlled communication channel between Psydian and the host environment.
+- Establish a controlled communication channel between PsyDian and the host environment.
 - Build a host-side AI Bridge for AI communication.
 - Integrate an external AI service through the host system's network stack.
 - Generate AI-assisted explanations of system diagnostics.
@@ -52,7 +52,7 @@ The long-term vision is for Psydian to provide a system interface where users ca
 
 ## 6. Business Use Cases
 
-- Boot Psydian in a controlled x86_64 virtual environment.
+- Boot PsyDian in a controlled x86_64 virtual environment.
 - Execute supported shell commands.
 - View kernel status and diagnostic information.
 - Generate controlled kernel panic events for testing.
@@ -60,7 +60,7 @@ The long-term vision is for Psydian to provide a system interface where users ca
 - Request AI-assisted explanation of system diagnostics.
 - Send selected diagnostics to the host-side AI Bridge.
 - Obtain an explanation or troubleshooting recommendation from the external AI service.
-- Display the returned AI response through the Psydian shell.
+- Display the returned AI response through the PsyDian shell.
 - Validate AI-generated suggestions before considering execution.
 - Require explicit user confirmation for privileged or destructive actions.
 - Continue normal system operation when AI assistance is unavailable.
@@ -70,11 +70,11 @@ The long-term vision is for Psydian to provide a system interface where users ca
 
 | ID | Requirement | Priority | Acceptance Criteria |
 |---|---|---|---|
-| BR-001 | Psydian shall boot as an x86_64 kernel in the supported QEMU environment. | Must | Kernel reaches its entry point and produces the expected boot output. |
-| BR-002 | Users shall be able to interact with Psydian through a command-line shell. | Must | Supported commands can be entered, parsed, executed, and reported. |
-| BR-003 | Psydian shall provide kernel logging. | Must | Kernel events can be emitted through the defined logging mechanism. |
-| BR-004 | Psydian shall generate structured diagnostic information for supported failures. | Must | Controlled failure scenarios produce usable diagnostic records. |
-| BR-005 | Psydian shall provide a controlled communication channel for diagnostics. | Must | Structured diagnostic messages can cross the defined kernel/host boundary. |
+| BR-001 | PsyDian shall boot as an x86_64 kernel in the supported QEMU environment. | Must | Kernel reaches its entry point and produces the expected boot output. |
+| BR-002 | Users shall be able to interact with PsyDian through a command-line shell. | Must | Supported commands can be entered, parsed, executed, and reported. |
+| BR-003 | PsyDian shall provide kernel logging. | Must | Kernel events can be emitted through the defined logging mechanism. |
+| BR-004 | PsyDian shall generate structured diagnostic information for supported failures. | Must | Controlled failure scenarios produce usable diagnostic records. |
+| BR-005 | PsyDian shall provide a controlled communication channel for diagnostics. | Must | Structured diagnostic messages can cross the defined kernel/host boundary. |
 | BR-006 | A host-side AI Bridge shall receive and process diagnostic information. | Must | Bridge successfully receives and parses a supported diagnostic message. |
 | BR-007 | The AI Bridge shall communicate with the configured external AI service. | Must | A valid request can be sent and a response received or a controlled failure reported. |
 | BR-008 | The system shall display AI-assisted diagnostic explanations to the user. | Must | A valid AI response is returned to and displayed by the system interface. |
@@ -101,7 +101,7 @@ The long-term vision is for Psydian to provide a system interface where users ca
 
 ## 9. Success Metrics
 
-- Successful boot rate of the Psydian kernel in the supported QEMU environment.
+- Successful boot rate of the PsyDian kernel in the supported QEMU environment.
 - Percentage of defined kernel and shell test cases passing.
 - Percentage of controlled diagnostic scenarios producing valid structured records.
 - Percentage of supported AI requests successfully completing the kernel/host/AI round trip.

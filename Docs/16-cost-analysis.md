@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-The Cost Analysis section defines the expected financial and resource costs of developing and demonstrating Psydian.
+The Cost Analysis section defines the expected financial and resource costs of developing and demonstrating PsyDian.
 
-Psydian is primarily an academic operating-system prototype. Its kernel, QEMU environment, Rust toolchain, and most development tools can be used without direct infrastructure charges. The main variable cost is expected to come from external AI API usage and, if selected, optional cloud services.
+PsyDian is primarily an academic operating-system prototype. Its kernel, QEMU environment, Rust toolchain, and most development tools can be used without direct infrastructure charges. The main variable cost is expected to come from external AI API usage and, if selected, optional cloud services.
 
 The purpose of this analysis is to:
 
@@ -63,7 +63,7 @@ The project should avoid introducing paid software where an adequate free/open-s
 
 # 4. Local Compute Cost
 
-Psydian kernel development primarily occurs on the local development machine.
+PsyDian kernel development primarily occurs on the local development machine.
 
 The local machine provides:
 
@@ -99,7 +99,7 @@ Existing Laptop / Desktop
         ↓
       QEMU
         ↓
-Psydian Kernel
+PsyDian Kernel
 ```
 
 Therefore:
@@ -304,7 +304,7 @@ If voice is implemented using a local/open-source solution, direct API cost may 
 
 # 13. Hosting Cost
 
-The Psydian kernel itself does not require cloud hosting for the MVP.
+The PsyDian kernel itself does not require cloud hosting for the MVP.
 
 The host-side AI Bridge runs locally:
 
@@ -351,7 +351,7 @@ No dedicated networking infrastructure is required.
 
 # 15. Database Cost
 
-The Psydian MVP does not require a conventional database.
+The PsyDian MVP does not require a conventional database.
 
 Therefore:
 
@@ -452,7 +452,7 @@ No dedicated server is required.
 ## Scenario C — Fully Hosted Extension
 
 ```text
-Psydian
+PsyDian
    ↓
 Network
    ↓
@@ -698,7 +698,7 @@ is required for the MVP.
 
 # 27. Future Cost Considerations
 
-If Psydian evolves beyond the academic prototype, possible future infrastructure costs include:
+If PsyDian evolves beyond the academic prototype, possible future infrastructure costs include:
 
 - Cloud AI inference.
 - Hosted AI Bridge.
@@ -734,7 +734,7 @@ These costs should be evaluated only when those features become actual requireme
 
 # 29. Final Cost Model
 
-The Psydian MVP is designed to remain low-cost by keeping the kernel and AI Bridge local.
+The PsyDian MVP is designed to remain low-cost by keeping the kernel and AI Bridge local.
 
 ```text
                  MVP COST
@@ -756,7 +756,7 @@ The external AI API is the primary variable cost and should be controlled throug
 
 # 30. Final Cost Principle
 
-Psydian should follow:
+PsyDian should follow:
 
 > **Build locally, use external AI selectively, and avoid paid infrastructure unless it provides a measurable benefit to the MVP.**
 

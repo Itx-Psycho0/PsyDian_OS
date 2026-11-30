@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock AI Bridge: boots Psydian and answers its `ai` requests over serial.
+"""Mock AI Bridge: boots PsyDian and answers its `ai` requests over serial.
 
 The real AI Bridge (host side, calls an AI service) is developed separately.
 This stand-in speaks the same protocol (Docs/08-api-specification.md, section
@@ -103,8 +103,8 @@ class Bridge:
             return
         if "crash" in q or "danger" in q:
             reply({
-                "summary": "Here are some risky commands, to show how Psydian checks AI suggestions.",
-                "suggestions": ["Psydian blocks destructive commands and asks before privileged ones"],
+                "summary": "Here are some risky commands, to show how PsyDian checks AI suggestions.",
+                "suggestions": ["PsyDian blocks destructive commands and asks before privileged ones"],
                 "commands": ["panic-test", "shutdown", "rm -rf /"],
             })
             return
@@ -216,7 +216,7 @@ CHECK_STEPS = [
     ("run 1", "Not running 'panic-test'"),
     ("run 2", "Proceed? [y/N]"),
     ("n", "Cancelled."),
-    ("run 3", "Not running 'rm -rf /': it is not a Psydian command"),
+    ("run 3", "Not running 'rm -rf /': it is not a PsyDian command"),
     ("ai please confirm", "asks for confirmation before any command runs"),
     ("run 1", "Proceed? [y/N]"),
     ("y", "[AI] Running suggested command: uptime"),
@@ -230,7 +230,7 @@ CHECK_STEPS = [
 
 
 def run_check(kernel_cmd):
-    print(f"{YELLOW}Psydian smoke test: booting the kernel with the mock AI Bridge...{RESET}")
+    print(f"{YELLOW}PsyDian smoke test: booting the kernel with the mock AI Bridge...{RESET}")
     bridge = Bridge(kernel_cmd, echo=False)
     failures = 0
     for number, (line, expected) in enumerate(CHECK_STEPS, 1):
@@ -263,7 +263,7 @@ def run_check(kernel_cmd):
 
 
 def run_interactive(kernel_cmd):
-    print(f"{YELLOW}Psydian with a mock AI Bridge - booting the kernel...{RESET}")
+    print(f"{YELLOW}PsyDian with a mock AI Bridge - booting the kernel...{RESET}")
     print("Things to try:" + __doc__.split("Things to try in interactive mode:")[1])
     bridge = Bridge(kernel_cmd)
     try:

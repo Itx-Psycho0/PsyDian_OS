@@ -126,7 +126,7 @@ Message Type Detection
               ↓
             QEMU
               ↓
-       Psydian Shell
+       PsyDian Shell
 ```
 
 
@@ -134,7 +134,7 @@ Message Type Detection
 
 ### KernelInitializer
 
-Responsible for coordinating the startup sequence of the Psydian kernel.
+Responsible for coordinating the startup sequence of the PsyDian kernel.
 
 - `init_boot()`
 - `init_serial()`
@@ -210,7 +210,7 @@ Responsible for maintaining the supported shell commands and mapping commands to
 
 ### DiagnosticChannel
 
-Responsible for transferring structured diagnostic and AI messages between the Psydian environment and the host-side AI Bridge.
+Responsible for transferring structured diagnostic and AI messages between the PsyDian environment and the host-side AI Bridge.
 
 - `send(message)`
 - `receive()`
@@ -219,7 +219,7 @@ Responsible for transferring structured diagnostic and AI messages between the P
 
 ### ProtocolParser
 
-Responsible for identifying and parsing messages exchanged between Psydian and the AI Bridge.
+Responsible for identifying and parsing messages exchanged between PsyDian and the AI Bridge.
 
 - `parse(data)`
 - `validate_message(message)`
@@ -253,7 +253,7 @@ Responsible for constructing structured AI requests from user queries and system
 
 ### ResponseValidator
 
-Responsible for validating and filtering AI-generated responses before they are returned to Psydian.
+Responsible for validating and filtering AI-generated responses before they are returned to PsyDian.
 
 - `validate(response)`
 - `validate_command(command)`
@@ -277,8 +277,8 @@ Responsible for optional voice input and output.
 sequenceDiagram
 
     participant U as User
-    participant S as Psydian Shell
-    participant K as Psydian Kernel
+    participant S as PsyDian Shell
+    participant K as PsyDian Kernel
     participant C as Serial / Diagnostic Channel
     participant B as AI Bridge
     participant A as External AI Service
@@ -294,7 +294,7 @@ sequenceDiagram
     A-->>B: Return AI analysis / suggestion
     B->>B: Validate and sanitize response
     B->>C: Send structured AI response
-    C->>K: Deliver response to Psydian
+    C->>K: Deliver response to PsyDian
     K->>S: Forward AI result
     S-->>U: Display explanation / suggestion
 ```
@@ -306,8 +306,8 @@ sequenceDiagram
 sequenceDiagram
 
     participant U as User
-    participant S as Psydian Shell
-    participant K as Psydian Kernel
+    participant S as PsyDian Shell
+    participant K as PsyDian Kernel
     participant P as Panic Handler
     participant L as Kernel Logger
     participant C as Serial / Diagnostic Channel
@@ -338,8 +338,8 @@ sequenceDiagram
 sequenceDiagram
 
     participant U as User
-    participant S as Psydian Shell
-    participant K as Psydian Kernel
+    participant S as PsyDian Shell
+    participant K as PsyDian Kernel
     participant M as Kernel Subsystem
 
     U->>S: Enter command
@@ -360,8 +360,8 @@ sequenceDiagram
 
     participant U as User
     participant V as Voice Layer
-    participant S as Psydian Shell
-    participant K as Psydian Kernel
+    participant S as PsyDian Shell
+    participant K as PsyDian Kernel
     participant B as AI Bridge
     participant A as External AI Service
 
@@ -388,7 +388,7 @@ sequenceDiagram
 
 - **Adapter Pattern** — The AI Bridge will isolate the external AI provider behind an internal AI client interface. This allows the underlying AI provider or API implementation to be replaced without changing the kernel-facing communication logic.
 
-- **Producer–Consumer Pattern** — The diagnostic communication path can follow a producer–consumer model, where the Psydian kernel produces diagnostic messages and the host-side AI Bridge consumes them for processing. This keeps diagnostic generation independent from AI processing.
+- **Producer–Consumer Pattern** — The diagnostic communication path can follow a producer–consumer model, where the PsyDian kernel produces diagnostic messages and the host-side AI Bridge consumes them for processing. This keeps diagnostic generation independent from AI processing.
 
 - **Separation of Concerns** — Kernel responsibilities, shell interaction, diagnostic processing, AI communication, and voice interaction are kept in separate components. This reduces coupling and prevents optional external services from becoming dependencies of core kernel functionality.
 
@@ -397,7 +397,7 @@ sequenceDiagram
 
 ## Validation
 
-Psydian will validate data at each major system boundary before processing or execution. Validation will primarily focus on shell commands, diagnostic messages, communication protocol messages, AI requests, and AI-generated responses.
+PsyDian will validate data at each major system boundary before processing or execution. Validation will primarily focus on shell commands, diagnostic messages, communication protocol messages, AI requests, and AI-generated responses.
 
 - Validate shell commands against the supported command set before execution.
 - Validate command arguments and reject malformed or unsupported input.
@@ -414,7 +414,7 @@ Psydian will validate data at each major system boundary before processing or ex
 
 ## Error Handling
 
-Psydian will use controlled error handling at both kernel and host-side boundaries. Kernel failures must enter defined failure states, while failures in the AI Bridge, external AI service, communication channel, or voice layer must not destabilize the core operating-system functionality.
+PsyDian will use controlled error handling at both kernel and host-side boundaries. Kernel failures must enter defined failure states, while failures in the AI Bridge, external AI service, communication channel, or voice layer must not destabilize the core operating-system functionality.
 
 - Kernel initialization failures shall produce diagnostic information and enter a controlled failure state.
 - CPU exceptions shall be routed to their defined exception handlers.

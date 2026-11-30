@@ -126,7 +126,7 @@ pub struct Filtered {
     pub dropped: Vec<(String, &'static str)>,
 }
 
-/// Keeps a suggestion only if it is a single Psydian command line: printable
+/// Keeps a suggestion only if it is a single PsyDian command line: printable
 /// ASCII, no shell syntax, a known command name, and not destructive.
 pub fn filter_commands(suggested: &[String]) -> Filtered {
     let mut result = Filtered::default();
@@ -141,7 +141,7 @@ pub fn filter_commands(suggested: &[String]) -> Filtered {
         } else {
             let name = line.split_whitespace().next().unwrap_or("");
             match find(name) {
-                None => Some("not a Psydian command"),
+                None => Some("not a PsyDian command"),
                 Some(c) if c.risk == Risk::Destructive => Some("destructive command"),
                 Some(c) => {
                     if c.risk > Risk::Safe {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Psydian OS</title>
-<meta name="description" content="Psydian is a small operating system written from scratch in Rust that explains its own failures with the help of an AI, without ever giving the AI control.">
+<title>PsyDian OS</title>
+<meta name="description" content="PsyDian is a small operating system written from scratch in Rust that explains its own failures with the help of an AI, without ever giving the AI control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -166,7 +166,7 @@
 
 <header class="wrap">
   <nav>
-    <a class="brand" href="#top">Psydian OS</a>
+    <a class="brand" href="#top">PsyDian OS</a>
     <div class="links">
       <a href="#about" class="hide-sm">About</a>
       <a href="#how" class="hide-sm">How it works</a>
@@ -180,7 +180,7 @@
   <div class="wrap hero">
     <div>
       <h1>An operating system that can <em>explain</em> its own failures.</h1>
-      <p class="lede">Psydian is a small kernel written from scratch in Rust. When something breaks, it records what happened, and you can ask an AI why, in plain English. The AI can suggest commands, but it can never run them.</p>
+      <p class="lede">PsyDian is a small kernel written from scratch in Rust. When something breaks, it records what happened, and you can ask an AI why, in plain English. The AI can suggest commands, but it can never run them.</p>
       <div class="install" id="install-hero">
         <code><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash</code>
         <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash">Copy</button>
@@ -188,7 +188,7 @@
       <p class="install-note">One command for Linux, macOS and Windows (WSL). <a href="https://github.com/Itx-Psycho0/PsyDian_OS/blob/main/scripts/install.sh">Read the script first</a>.</p>
     </div>
 
-    <div class="term" aria-label="A recorded Psydian session">
+    <div class="term" aria-label="A recorded PsyDian session">
       <div class="term-bar"><i></i><i></i><i></i><span>psydian ai</span><button id="replay" type="button">replay</button></div>
       <div class="screen" id="screen" aria-live="off"></div>
     </div>
@@ -198,7 +198,7 @@
     <div class="wrap">
       <p class="kicker">About</p>
       <h2>A real kernel, with an assistant that stays outside it.</h2>
-      <p class="intro">Psydian boots on bare x86-64 hardware (or QEMU) and gives you a simple shell. It is a prototype built to explore one question: how can AI help with low-level failures without being trusted with the system?</p>
+      <p class="intro">PsyDian boots on bare x86-64 hardware (or QEMU) and gives you a simple shell. It is a prototype built to explore one question: how can AI help with low-level failures without being trusted with the system?</p>
       <div class="points">
         <div class="point reveal"><span class="n">01</span><div><h3>Written from scratch</h3><p>Descriptor tables, interrupts, paging, a kernel heap, keyboard and serial input, and a shell. No borrowed operating system underneath.</p></div></div>
         <div class="point reveal"><span class="n">02</span><div><h3>Failures become records</h3><p>Faults are caught and turned into structured diagnostics, with a code, a subsystem and context, instead of a frozen screen.</p></div></div>
@@ -215,7 +215,7 @@
       <p class="intro">A separate program on your computer, the AI Bridge, sits between the kernel and the AI service. It is the only part that knows the API key.</p>
 
       <div class="flow reveal">
-        <div class="node"><div class="tag">inside QEMU</div><h3>Psydian kernel</h3><p>Records diagnostics, sends your question, checks every answer again.</p></div>
+        <div class="node"><div class="tag">inside QEMU</div><h3>PsyDian kernel</h3><p>Records diagnostics, sends your question, checks every answer again.</p></div>
         <div class="arrow"><span>@PSY frames</span><svg viewBox="0 0 120 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h110m-6-4 6 4-6 4"/><path d="M118 13H8m6-4-6 4 6 4" opacity=".55"/></svg><span>over serial</span></div>
         <div class="node mid"><div class="tag">on your computer</div><h3>AI Bridge</h3><p>Builds the context, asks the AI, validates the answer and filters commands.</p></div>
         <div class="arrow"><span>HTTPS</span><svg viewBox="0 0 120 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h110m-6-4 6 4-6 4"/><path d="M118 13H8m6-4-6 4 6 4" opacity=".55"/></svg><span>JSON answer</span></div>
@@ -282,7 +282,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Psydian OS &middot; prototype</span>
+    <span>PsyDian OS &middot; prototype</span>
     <span><a href="https://github.com/Itx-Psycho0/PsyDian_OS">Source on GitHub</a> &middot; <a href="https://github.com/Itx-Psycho0/PsyDian_OS/blob/main/scripts/install.sh">install.sh</a></span>
   </div>
 </footer>
@@ -297,7 +297,7 @@
     });
   });
 
-  // Replay of a real session (output captured from Psydian with the Gemini bridge)
+  // Replay of a real session (output captured from PsyDian with the Gemini bridge)
   var script = [
     ["out", "[bridge] connected - the kernel is ready. Ask with: ai <question>\n\n", "dim", 300],
     ["type", "fault-test heap"],

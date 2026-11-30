@@ -1,8 +1,8 @@
-//! Psydian AI Bridge: the host-side program between the kernel and an AI
+//! PsyDian AI Bridge: the host-side program between the kernel and an AI
 //! service (Docs/10-genai-architecture.md).
 //!
 //! ```text
-//! Psydian kernel ─ serial (@PSY frames) ─► AI Bridge ─ HTTPS ─► AI service
+//! PsyDian kernel ─ serial (@PSY frames) ─► AI Bridge ─ HTTPS ─► AI service
 //! ```
 //!
 //! The kernel never talks to the network and never sees the API key. The
@@ -36,7 +36,7 @@ use telemetry::Telemetry;
 
 const USAGE: &str = "usage: ai-bridge [options]
 
-Boots Psydian and answers its `ai` questions with an AI service.
+Boots PsyDian and answers its `ai` questions with an AI service.
 
   (default)            boot the kernel headless; type shell commands here
   --window             boot with a QEMU window (type there or here)
@@ -44,7 +44,7 @@ Boots Psydian and answers its `ai` questions with an AI service.
                        `cargo run -- --serial-tcp PORT`
   --show-frames        also print the raw @PSY protocol frames
   --check              end-to-end self-test with the mock provider
-  --repo PATH          Psydian checkout (default: the parent of ai-bridge/)
+  --repo PATH          PsyDian checkout (default: the parent of ai-bridge/)
   -h, --help           this text
 
 Configuration (environment):
