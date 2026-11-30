@@ -1,0 +1,42 @@
+name: Commands
+
+# Slash commands in comments: /lgtm, /approve, /hold, /retest, /assign, /label,
+# /close, /help ... The logic is in .github/scripts/commands.js.
+#
+# Safe for comments on pull requests from forks: issue_comment workflows run
+# the code from the default branch, and this one never checks out or runs the
+# pull request's code. It only changes labels, assignees and open/closed
+# state, and re-runs failed CI jobs.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: commands-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Only comments that start a line with "/", and never the bot itself.
+    if: >-
+      contains(github.event.comment.body, '/') &&
+      github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { run } = require('./.github/scripts/commands.js');
+            await run({ github, context, core });
