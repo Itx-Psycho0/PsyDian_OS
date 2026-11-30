@@ -1,5 +1,9 @@
 # PsyDian
 
+[![CI](https://github.com/PsyDianOS/PsyDian_OS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PsyDianOS/PsyDian_OS/actions/workflows/ci.yml)
+[![Website](https://github.com/PsyDianOS/PsyDian_OS/actions/workflows/website.yml/badge.svg?branch=main)](https://github.com/PsyDianOS/PsyDian_OS/actions/workflows/website.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+
 **An AI-assisted operating-system prototype written in Rust for x86_64.**
 
 Website: **[psydianos.github.io/PsyDian_OS](https://psydianos.github.io/PsyDian_OS/)**
