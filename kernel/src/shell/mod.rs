@@ -413,6 +413,23 @@ fn ai_answer_from_the_bridge_is_shown() {
 }
 
 #[test_case]
+fn no_empty_command_line_is_left_after_an_answer() {
+    with_short_ai_timeouts(|| {
+        let mut shell = Shell::new();
+        input::clear();
+        // The answer arrives in one burst with the bridge's leading line
+        // break, which is queued as an Enter key.
+        bridge_sends(
+            r#"{"type":"ai_response","version":1,"id":"{id}","payload":{"summary":"Done.","suggestions":[],"commands":[],"requiresConfirmation":false}}"#,
+        );
+        assert_eq!(input::pending(), 1);
+        assert_eq!(shell.execute("ai hello"), Outcome::Executed);
+        // Nothing is left for the shell, so it shows exactly one prompt.
+        assert_eq!(input::pending(), 0);
+    });
+}
+
+#[test_case]
 fn ai_bridge_errors_and_invalid_answers_fail_cleanly() {
     with_short_ai_timeouts(|| {
         let mut shell = Shell::new();
