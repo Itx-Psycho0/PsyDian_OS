@@ -15,7 +15,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. To report a securit
 On Linux, macOS or Windows (WSL):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Itx-Psycho0/PsyDian_OS/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/PsyDianOS/PsyDian_OS/main/scripts/install.sh | bash
 ```
 
 Or by hand: install [rustup](https://rustup.rs/), QEMU (`qemu-system-x86_64`), git, Python 3 and a C linker, then clone the repository. The right nightly toolchain and targets are installed automatically from `rust-toolchain.toml`. See [README.md](README.md) for details.
