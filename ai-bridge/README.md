@@ -79,9 +79,8 @@ Without an API key the bridge still starts. Every question then gets an `AI_NOT_
    - adaptive thinking at the configured effort
    - structured outputs (`output_config.format`, JSON schema)
    - server-side refusal fallback (`fallbacks: "default"`)
-   - one retry when the service is overloaded
 
-   A `refusal` stop reason becomes `AI_REFUSED`.
+   A `refusal` stop reason becomes `AI_REFUSED`. Every provider gets one quick retry when the service is overloaded or unreachable (for example Gemini's 503 "high demand" during short spikes), as long as less than a third of `AI_TIMEOUT` has passed.
 5. **validation**: the answer must be a JSON object with a non-empty `summary`. Text is converted to plain printable ASCII and cut to the kernel's limits (summary 480, at most 4 suggestions of 160, 3 commands of 80). The frame must fit the kernel's 2048-byte buffer.
 6. **safety**: suggested commands must be one PsyDian command line. Unknown commands (`rm -rf /`), shell syntax (`;`, `|`, `$`…) and destructive commands (`panic-test`, `fault-test`) are dropped. Sensitive or privileged ones (`ai`, `shutdown`) set `requiresConfirmation`. The kernel checks every suggestion again before `run <n>`, so the AI never gets execution authority.
 7. The `ai_response` frame goes back to the kernel. Any failure becomes an `error` frame instead.
@@ -92,7 +91,7 @@ Without an API key the bridge still starts. Every question then gets an `AI_NOT_
 | `AI_AUTH_FAILED` | The service rejected the key (401/403, or Gemini's "API key not valid") |
 | `AI_RATE_LIMITED` | Service 429, or more than `AI_MAX_REQUESTS_PER_MINUTE` |
 | `AI_TIMEOUT` | No answer within `AI_TIMEOUT` |
-| `AI_SERVICE_UNAVAILABLE` | Network error or 5xx |
+| `AI_SERVICE_UNAVAILABLE` | Network error or 5xx, still failing after the retry. The service's own message (such as "This model is currently experiencing high demand") is shown in the `[bridge]` line and the request log |
 | `AI_BAD_REQUEST` | The service rejected the request (e.g. wrong `AI_MODEL`) |
 | `AI_REFUSED` | The model declined to answer |
 | `AI_INVALID_RESPONSE` | The answer failed validation or was cut off |

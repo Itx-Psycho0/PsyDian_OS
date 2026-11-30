@@ -3,7 +3,7 @@
 //! Google AI Studio), an OmniRoute gateway (`omniroute`), OpenRouter `:free`
 //! models (`openrouter`) and a local Ollama model (`ollama`, no key).
 
-use super::{Provider, ProviderError, agent, http_error};
+use super::{Provider, ProviderError, agent, http_error, send_with_retry};
 use crate::config::{Config, ProviderKind, Secret};
 use crate::context::Context;
 use crate::prompt;
@@ -78,6 +78,24 @@ pub fn answer_text(response: &Value) -> Result<String, ProviderError> {
         .ok_or_else(|| ProviderError::InvalidResponse("response has no text".into()))
 }
 
+impl OpenAiCompatible {
+    fn send(&self, body: &Value, timeout: Duration) -> Result<Value, ProviderError> {
+        let mut request = agent(timeout)
+            .post(&self.endpoint)
+            .set("content-type", "application/json");
+        if !self.api_key.is_empty() {
+            request = request.set(
+                "authorization",
+                &format!("Bearer {}", self.api_key.expose()),
+            );
+        }
+        let response = request.send_json(body).map_err(http_error)?;
+        response
+            .into_json::<Value>()
+            .map_err(|e| ProviderError::InvalidResponse(format!("response is not JSON: {e}")))
+    }
+}
+
 impl Provider for OpenAiCompatible {
     fn describe(&self) -> String {
         format!("{} {} at {}", self.kind.name(), self.model, self.endpoint)
@@ -89,21 +107,10 @@ impl Provider for OpenAiCompatible {
         user: &str,
         _context: &Context,
     ) -> Result<String, ProviderError> {
-        let mut request = agent(self.timeout)
-            .post(&self.endpoint)
-            .set("content-type", "application/json");
-        if !self.api_key.is_empty() {
-            request = request.set(
-                "authorization",
-                &format!("Bearer {}", self.api_key.expose()),
-            );
-        }
-        let response = request
-            .send_json(self.request_body(system, user))
-            .map_err(http_error)?;
-        let value = response
-            .into_json::<Value>()
-            .map_err(|e| ProviderError::InvalidResponse(format!("response is not JSON: {e}")))?;
+        let body = self.request_body(system, user);
+        // One retry when the service is overloaded (Gemini's free tier
+        // answers 503 "high demand" during short spikes).
+        let value = send_with_retry(self.timeout, |timeout| self.send(&body, timeout))?;
         answer_text(&value)
     }
 }
