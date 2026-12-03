@@ -3,7 +3,7 @@
 //! This is a second line of defence: the kernel checks every suggestion
 //! again (`run <n>`), and the AI never gets execution authority. The table
 //! mirrors the kernel's command registry and risk levels
-//! (`kernel/src/shell/commands.rs`, Docs/11-security-design.md section 5.2).
+//! (`kernel/src/shell/commands.rs`, <https://psydianos.github.io/docs/engineering/security.html> section 5.2).
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Risk {

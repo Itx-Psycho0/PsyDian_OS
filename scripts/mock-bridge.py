@@ -2,7 +2,7 @@
 """Mock AI Bridge: boots PsyDian and answers its `ai` requests over serial.
 
 The real AI Bridge (host side, calls an AI service) is developed separately.
-This stand-in speaks the same protocol (Docs/08-api-specification.md, section
+This stand-in speaks the same protocol (https://psydianos.github.io/docs/reference/protocol-api.html, section
 8.5) with canned answers, so the kernel side can be tried and tested without
 it. No AI service, network or API key is involved.
 

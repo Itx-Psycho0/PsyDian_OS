@@ -1,7 +1,7 @@
 //! Centralized kernel logger.
 //!
 //! Every kernel message that is not direct shell output goes through here so
-//! it has one consistent, machine-readable shape (Docs/14-observability.md):
+//! it has one consistent, machine-readable shape (<https://psydianos.github.io/docs/reference/observability.html>):
 //!
 //! ```text
 //! [LEVEL][SUBSYSTEM][EVENT-ID] message

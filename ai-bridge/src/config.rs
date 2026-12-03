@@ -1,4 +1,4 @@
-//! Configuration from the host environment (Docs/10-genai-architecture.md,
+//! Configuration from the host environment (<https://psydianos.github.io/docs/architecture/genai-architecture.html>,
 //! section 20). Nothing here is compiled into the kernel, and the API key is
 //! never written to a log or a frame.
 

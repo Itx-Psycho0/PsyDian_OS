@@ -12,7 +12,7 @@
 //!   that shares the serial line (boot logs, shell output). A frame runs from
 //!   the marker to the end of the line.
 //! * The envelope (`type`, `version`, `id`, `payload`) is the one specified
-//!   in Docs/08-api-specification.md section 8.
+//!   in <https://psydianos.github.io/docs/reference/protocol-api.html> section 8.
 //! * JSON is produced by a small hand-written encoder: the kernel only ever
 //!   *writes* a handful of fixed shapes, so a general serializer is not
 //!   needed and nothing here allocates.
