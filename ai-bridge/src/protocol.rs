@@ -1,4 +1,4 @@
-//! The serial protocol shared with the kernel (Docs/08-api-specification.md,
+//! The serial protocol shared with the kernel (<https://psydianos.github.io/docs/reference/protocol-api.html>,
 //! section 8.5): one `@PSY <json>` frame per line, envelope
 //! `{type, version, id, payload}`.
 //!

@@ -138,7 +138,7 @@ The AI never runs anything. Its suggested commands are listed with a number and 
 | privileged | `shutdown` | asks y/N first |
 | destructive | `panic-test`, `fault-test` | blocked |
 
-`help <command>` shows a command's risk level. The full policy is in [Docs/11-security-design.md](Docs/11-security-design.md) (section 5.2).
+`help <command>` shows a command's risk level. The full policy is in the [security design](https://psydianos.github.io/docs/engineering/security.html) (section 5.2).
 
 ## What a diagnostic looks like
 
@@ -149,7 +149,7 @@ Run `fault-test heap` and confirm with `y`:
 @PSY {"type":"diagnostic","version":1,"id":"diag-001","payload":{"severity":"error","subsystem":"memory","code":"MEM-003","uptime_ms":2070,"message":"Heap allocation failed","context":{"size":"67108864","align":"8","heap_size":"1048576","heap_used":"0"}}}
 ```
 
-The first line is the human-readable log record. The line starting with `@PSY ` is a protocol frame for the AI Bridge and only appears on the serial port, never on the screen. The frame format is specified in [Docs/08-api-specification.md](Docs/08-api-specification.md) (section 8.5) and the error codes in [Docs/14-observability.md](Docs/14-observability.md) (section 11).
+The first line is the human-readable log record. The line starting with `@PSY ` is a protocol frame for the AI Bridge and only appears on the serial port, never on the screen. The frame format is specified in the [protocol reference](https://psydianos.github.io/docs/reference/protocol-api.html) (section 8.5) and the error codes in [observability and error codes](https://psydianos.github.io/docs/reference/observability.html) (section 11).
 
 ## Repository layout
 
@@ -178,14 +178,19 @@ kernel/
     protocol/       serial frames to and from the AI Bridge (JSON reader, reply validation)
     panic/          panic and fatal-exception capture
   tests/            integration tests (each boots its own kernel in QEMU)
-Docs/               project documentation (requirements, design, roadmap)
 ```
 
 ## Documentation
 
-Start with [Docs/01-project-overview.md](Docs/01-project-overview.md) and [Docs/17-roadmap.md](Docs/17-roadmap.md). The design is described in [Docs/06-hld.md](Docs/06-hld.md) and [Docs/09-lld.md](Docs/09-lld.md).
+The full design and reference documentation lives in its own repository, [PsyDianOS/docs](https://github.com/PsyDianOS/docs), and is published at **[psydianos.github.io/docs](https://psydianos.github.io/docs/)**.
 
-The OJT presentation is in [Docs/presentation](Docs/presentation): [PowerPoint](Docs/presentation/PsyDian-OS-OJT-Presentation.pptx) (with speaker notes) and [PDF](Docs/presentation/PsyDian-OS-OJT-Presentation.pdf).
+| Start here | |
+|---|---|
+| [Project overview](https://psydianos.github.io/docs/overview.html) | What PsyDian is and why |
+| [High-level design](https://psydianos.github.io/docs/architecture/high-level-design.html) | How the kernel, AI Bridge and AI service fit together |
+| [Low-level design](https://psydianos.github.io/docs/architecture/low-level-design.html) | Modules, data structures and control flow |
+| [Protocol and API](https://psydianos.github.io/docs/reference/protocol-api.html) | The `@PSY` frames between the kernel and the AI Bridge |
+| [Roadmap](https://psydianos.github.io/docs/product/roadmap.html) | What was built and what comes next |
 
 ## Team
 

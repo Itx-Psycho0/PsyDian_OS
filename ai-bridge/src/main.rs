@@ -1,5 +1,5 @@
 //! PsyDian AI Bridge: the host-side program between the kernel and an AI
-//! service (Docs/10-genai-architecture.md).
+//! service (<https://psydianos.github.io/docs/architecture/genai-architecture.html>).
 //!
 //! ```text
 //! PsyDian kernel ─ serial (@PSY frames) ─► AI Bridge ─ HTTPS ─► AI service

@@ -7,7 +7,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. To report a securit
 ## Find something to work on
 
 - Look for issues labelled **good first issue** or **help wanted**.
-- The [roadmap](Docs/17-roadmap.md) and the "What's next" part of the [README](README.md) list the bigger goals (multitasking, user mode, a file system, an on-device model, ...).
+- The [roadmap](https://psydianos.github.io/docs/product/roadmap.html) and the "What's next" part of the [README](README.md) list the bigger goals (multitasking, user mode, a file system, an on-device model, ...).
 - For anything larger than a small fix, open an issue first and describe what you plan to do, so we can agree on the approach before you spend time on it.
 
 ## Set up
@@ -37,7 +37,7 @@ Before you open a pull request, run the tests for every part you changed. CI run
 1. Fork the repository and create a branch from `main`, named after what it does, for example `feature/scheduler`, `fix/serial-overflow` or `docs/paging-guide`.
 2. Keep each pull request focused on one change. Small pull requests are reviewed faster.
 3. Add or update tests for the behaviour you change. Kernel tests use `#[test_case]` and run in QEMU; a change that can crash the kernel belongs in its own file under `kernel/tests/`.
-4. Update the documentation when behaviour changes: the README, `ai-bridge/README.md` or the relevant file in `Docs/`.
+4. Update the documentation when behaviour changes: the README, `ai-bridge/README.md`, or the matching page in the [docs repository](https://github.com/PsyDianOS/docs) (a separate pull request there, linked from this one).
 5. Write clear commit messages in the conventional style, with a body that explains what changed and why:
 
    ```text
@@ -53,7 +53,7 @@ Before you open a pull request, run the tests for every part you changed. CI run
 ## Code guidelines
 
 - **Kernel (`kernel/`)** is `no_std`. Keep `unsafe` blocks small and explain in a comment why each one is sound. Avoid heap allocation in interrupt handlers and on the panic path.
-- **Errors, not panics.** A recoverable failure should become a diagnostic record with an error code (see [Docs/14-observability.md](Docs/14-observability.md)), and the kernel should keep running.
+- **Errors, not panics.** A recoverable failure should become a diagnostic record with an error code (see [observability and error codes](https://psydianos.github.io/docs/reference/observability.html)), and the kernel should keep running.
 - **The AI never gets authority.** Commands suggested by the AI must go through the risk policy in `kernel/src/shell/commands.rs` and the filter in `ai-bridge/src/safety.rs`. Changes that weaken either need a clear reason in the pull request.
 - **No secrets in the repository.** API keys belong in `~/.config/psydian/ai.env` or environment variables, never in code, tests or documentation.
 - Format Rust code with `rustfmt` before committing, and keep formatting-only changes out of feature pull requests.

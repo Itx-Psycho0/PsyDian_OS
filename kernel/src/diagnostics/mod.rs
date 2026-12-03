@@ -112,7 +112,7 @@ impl Diagnostic {
 }
 
 /// Multi-line, human-readable form used by the `diag` command and the panic
-/// screen (layout from Docs/04-ux-requirements.md).
+/// screen (layout from <https://psydianos.github.io/docs/product/ux-requirements.html>).
 impl fmt::Display for Diagnostic {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         writeln!(f, "[{}] {}", self.severity, DiagnosticId(self.id))?;

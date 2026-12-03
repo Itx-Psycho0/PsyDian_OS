@@ -1,6 +1,6 @@
 //! Request log (`ai-bridge.log`): one line per AI request with its id,
 //! provider, prompt version, latency and outcome. API keys, prompts and
-//! answers are never written (Docs/11-security-design.md SEC-011).
+//! answers are never written (<https://psydianos.github.io/docs/engineering/security.html> SEC-011).
 
 use std::fs::{File, OpenOptions};
 use std::io::Write;

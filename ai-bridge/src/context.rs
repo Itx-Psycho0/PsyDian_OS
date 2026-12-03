@@ -1,6 +1,6 @@
 //! Builds the context sent to the AI service: the user's question, the
 //! diagnostic it refers to and a short list of other recent diagnostics.
-//! Only what is needed is included (Docs/10-genai-architecture.md).
+//! Only what is needed is included (<https://psydianos.github.io/docs/architecture/genai-architecture.html>).
 
 use crate::diagnostics::DiagnosticStore;
 use crate::protocol::{AiRequest, Diagnostic};

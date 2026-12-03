@@ -2,7 +2,7 @@
 //!
 //! Diagnostic data is wrapped in `<diagnostic>` tags and the instructions say
 //! it is data, so text inside a diagnostic cannot act as instructions
-//! (prompt-injection defence, Docs/11-security-design.md SEC-008).
+//! (prompt-injection defence, <https://psydianos.github.io/docs/engineering/security.html> SEC-008).
 
 use crate::context::Context;
 use crate::protocol::Diagnostic;

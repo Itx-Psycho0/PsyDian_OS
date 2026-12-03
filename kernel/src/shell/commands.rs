@@ -1,7 +1,7 @@
 //! Built-in shell commands and the command registry.
 //!
 //! Each command is a [`Command`] entry in [`COMMANDS`] (the Command pattern
-//! from Docs/09-lld.md): the shell looks a command up by name, validates the
+//! from <https://psydianos.github.io/docs/architecture/low-level-design.html>): the shell looks a command up by name, validates the
 //! argument count against the entry, asks for confirmation if the entry
 //! demands it, and only then calls the handler. Adding a command means adding
 //! one entry and one handler function; the parser and the shell loop do not
@@ -48,7 +48,7 @@ impl fmt::Display for CommandError {
 pub type CommandResult = Result<(), CommandError>;
 
 /// How much harm a command can do. This is the risk classification from
-/// Docs/11-security-design.md (section 5.2).
+/// <https://psydianos.github.io/docs/engineering/security.html> (section 5.2).
 ///
 /// | Level         | Typed by the user           | Suggested by the AI (`run <n>`) |
 /// |---------------|-----------------------------|---------------------------------|

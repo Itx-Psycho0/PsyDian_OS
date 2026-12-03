@@ -16,6 +16,6 @@ The problem it solves, or the issue it closes (for example `Closes #12`).
 ## Checklist
 
 - [ ] Tests added or updated for the changed behaviour
-- [ ] Documentation updated (README, `ai-bridge/README.md` or `Docs/`)
+- [ ] Documentation updated (README, `ai-bridge/README.md`, or a linked pull request in [PsyDianOS/docs](https://github.com/PsyDianOS/docs))
 - [ ] No API keys or other secrets in the change
 - [ ] AI-suggested commands still go through the kernel's risk policy

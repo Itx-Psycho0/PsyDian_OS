@@ -1,4 +1,4 @@
-//! The AI provider abstraction (Docs/10-genai-architecture.md section 19).
+//! The AI provider abstraction (<https://psydianos.github.io/docs/architecture/genai-architecture.html> section 19).
 //! The kernel never knows which provider answered.
 
 pub mod anthropic;
