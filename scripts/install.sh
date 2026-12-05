@@ -18,6 +18,8 @@
 #   PSYDIAN_REPO=<git url>     repository to download
 #   PSYDIAN_BRANCH=main        branch to download
 #   PSYDIAN_SKIP_PACKAGES=1    do not touch system packages
+#   PSYDIAN_SKIP_UPDATE=1      build an existing checkout as it is, without
+#                              fetching (CI uses this for the code under test)
 #   PSYDIAN_SKIP_CHECK=1       do not run the smoke test at the end
 #
 # Nothing outside your home directory is changed except system packages,
@@ -151,9 +153,14 @@ ok "rustup $(rustup --version 2>/dev/null | awk '{print $2}')"
 
 # --- 3. source code ----------------------------------------------------------
 step "Getting the PsyDian source code"
-if [ -d "$PSYDIAN_DIR/.git" ]; then
-  git -C "$PSYDIAN_DIR" fetch -q origin "$PSYDIAN_BRANCH"
-  if git -C "$PSYDIAN_DIR" merge -q --ff-only FETCH_HEAD 2>/dev/null; then
+if [ -d "$PSYDIAN_DIR/.git" ] && [ "${PSYDIAN_SKIP_UPDATE:-0}" = 1 ]; then
+  ok "using $PSYDIAN_DIR as it is (PSYDIAN_SKIP_UPDATE=1)"
+elif [ -d "$PSYDIAN_DIR/.git" ]; then
+  # A missing branch (for example a pull request from a fork) or no network
+  # must not stop the install: the existing checkout is still buildable.
+  if ! git -C "$PSYDIAN_DIR" fetch -q origin "$PSYDIAN_BRANCH" 2>/dev/null; then
+    warn "could not fetch '$PSYDIAN_BRANCH' from origin; building $PSYDIAN_DIR as it is"
+  elif git -C "$PSYDIAN_DIR" merge -q --ff-only FETCH_HEAD 2>/dev/null; then
     ok "updated $PSYDIAN_DIR"
   else
     warn "$PSYDIAN_DIR has local changes; kept them and skipped the update"

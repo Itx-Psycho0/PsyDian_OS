@@ -21,10 +21,12 @@ jobs:
 
       # The same one-command installer testers use: installs QEMU, Rust,
       # builds the kernel, installs `psydian` and runs the smoke test.
+      # PSYDIAN_SKIP_UPDATE builds the checked-out code as it is: fetching the
+      # pull request's branch from origin fails for pull requests from forks.
       - name: One-command install (includes the smoke test)
         env:
           PSYDIAN_DIR: ${{ github.workspace }}
-          PSYDIAN_BRANCH: ${{ github.head_ref || github.ref_name }}
+          PSYDIAN_SKIP_UPDATE: "1"
         run: bash scripts/install.sh
 
       - name: psydian command works
