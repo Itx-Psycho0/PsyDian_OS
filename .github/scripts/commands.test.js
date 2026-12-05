@@ -165,6 +165,13 @@ test('comments without known commands do nothing', async () => {
   assert.equal(calls.length, 0);
 });
 
+test('names inherited from Object.prototype are not commands', async () => {
+  const { github, calls } = fakeGithub();
+  // `constructor` is a property of every JavaScript object.
+  await run({ github, context: event({ body: '/constructor', actor: 'stranger' }), core });
+  assert.equal(calls.length, 0);
+});
+
 test('/help is open to everyone', async () => {
   const { github, calls } = fakeGithub();
   await run({ github, context: event({ body: '/help', actor: 'stranger' }), core });
