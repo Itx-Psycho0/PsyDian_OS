@@ -71,7 +71,8 @@ async function run({ github, context, core }) {
   const author = issue.user.login;
 
   const commands = parseCommands(comment.body);
-  const known = commands.filter((c) => c.name in HANDLERS);
+  // hasOwn, not `in`: `in` also finds inherited names such as `constructor`.
+  const known = commands.filter((c) => Object.hasOwn(HANDLERS, c.name));
   if (known.length === 0) return;
 
   let permission = 'none';
