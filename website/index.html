@@ -175,6 +175,15 @@
     .weeks li { grid-template-columns: 56px 1fr; }
     .weeks .st { grid-column: 2; }
   }
+  @media (max-width: 400px) {
+    /* four links and the logo must still fit next to each other on small phones */
+    .brand { font-size: 20px; white-space: nowrap; }
+    .links { gap: 12px; font-size: 14px; }
+  }
+  @media (max-width: 340px) {
+    /* the install command is right under the title, so its link can go */
+    .links a[href="#install"] { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -186,6 +195,7 @@
       <a href="#about" class="hide-sm">About</a>
       <a href="#how" class="hide-sm">How it works</a>
       <a href="#install">Install</a>
+      <a href="https://discord.gg/HesMa5hnA3">Discord</a>
       <a href="https://github.com/PsyDianOS/PsyDian_OS">GitHub</a>
     </div>
   </nav>
@@ -298,7 +308,7 @@
 <footer>
   <div class="wrap">
     <span>PsyDian OS &middot; prototype</span>
-    <span><a href="https://github.com/PsyDianOS/PsyDian_OS">Source on GitHub</a> &middot; <a href="https://github.com/PsyDianOS/PsyDian_OS/blob/main/scripts/install.sh">install.sh</a></span>
+    <span><a href="https://github.com/PsyDianOS/PsyDian_OS">Source on GitHub</a> &middot; <a href="https://discord.gg/HesMa5hnA3">Discord</a> &middot; <a href="https://github.com/PsyDianOS/PsyDian_OS/blob/main/scripts/install.sh">install.sh</a></span>
   </div>
 </footer>
 

@@ -9,6 +9,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. To report a securit
 - Look for issues labelled **good first issue** or **help wanted**.
 - The [roadmap](https://psydianos.github.io/docs/product/roadmap.html) and the "What's next" part of the [README](README.md) list the bigger goals (multitasking, user mode, a file system, an on-device model, ...).
 - For anything larger than a small fix, open an issue first and describe what you plan to do, so we can agree on the approach before you spend time on it.
+- Questions, ideas or stuck on a build? Ask in our [Discord server](https://discord.gg/HesMa5hnA3), in the `#help` forum.
 
 ## Set up
 
