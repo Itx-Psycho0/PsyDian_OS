@@ -348,7 +348,7 @@ pub fn check_suggestion(line: &str) -> Result<&'static Command, Blocked> {
         Ok(None) | Err(_) => return Err(Blocked::Invalid),
     };
     let entry = find(parsed.name).ok_or(Blocked::Unknown)?;
-    let arg_count = parsed.args().len();
+    let arg_count = parsed.arg_count();
     if arg_count < entry.min_args || arg_count > entry.max_args {
         return Err(Blocked::BadArguments);
     }
@@ -931,6 +931,16 @@ fn command_names_are_unique_and_valid() {
         // Every name must survive the parser's own validation.
         let parsed = super::parser::parse(command.name).unwrap().unwrap();
         assert_eq!(parsed.name, command.name);
+        // The parser keeps only MAX_ARGS arguments. A command that accepts that
+        // many must be a free-text command reading `rest`, or its handler
+        // could silently miss arguments.
+        assert!(
+            command.max_args < super::parser::MAX_ARGS || command.max_args == usize::MAX,
+            "'{}' takes {} arguments but the parser keeps only {}",
+            command.name,
+            command.max_args,
+            super::parser::MAX_ARGS
+        );
     }
 }
 

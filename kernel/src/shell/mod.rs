@@ -228,7 +228,7 @@ impl Shell {
             return Outcome::UnknownCommand;
         };
 
-        let arg_count = command.args().len();
+        let arg_count = command.arg_count();
         if arg_count < entry.min_args || arg_count > entry.max_args {
             println!("[ERROR] Invalid command arguments.");
             println!("Usage: {}", entry.usage);
@@ -341,6 +341,34 @@ fn wrong_argument_count_is_rejected() {
     assert_eq!(shell.execute("meminfo now"), Outcome::InvalidArguments);
     assert_eq!(shell.execute("help a b"), Outcome::InvalidArguments);
     assert_eq!(shell.execute("ai"), Outcome::InvalidArguments);
+    // More words than the parser stores still count against a command's limit.
+    assert_eq!(
+        shell.execute("uptime 1 2 3 4 5 6 7 8 9"),
+        Outcome::InvalidArguments
+    );
+    assert_eq!(
+        shell.execute("logs 1 2 3 4 5 6 7 8 9 10"),
+        Outcome::InvalidArguments
+    );
+}
+
+#[test_case]
+fn long_free_text_commands_are_accepted() {
+    let mut shell = Shell::new();
+    assert_eq!(
+        shell.execute("echo one two three four five six seven eight nine ten"),
+        Outcome::Executed
+    );
+    with_short_ai_timeouts(|| {
+        input::clear();
+        let frames = crate::protocol::frames_sent();
+        // Ten words: before the fix this failed in the parser and never left the kernel.
+        assert_eq!(
+            shell.execute("ai why did my kernel heap allocation fail so badly today"),
+            Outcome::Failed
+        );
+        assert_eq!(crate::protocol::frames_sent(), frames + 1);
+    });
 }
 
 #[test_case]
